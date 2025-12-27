@@ -8,7 +8,7 @@ import type { AuthStore, ConfigStore, DataStore } from '../types/store';
 import { BACKGROUND_TASK, SECURE_STORAGE_KEY } from '../types/enums';
 
 // Others
-import { unregisterTaskAsync } from 'expo-background-fetch';
+import { unregisterTaskAsync } from 'expo-background-task';
 import { deleteItemAsync } from 'expo-secure-store';
 import { isTaskRegisteredAsync } from 'expo-task-manager';
 

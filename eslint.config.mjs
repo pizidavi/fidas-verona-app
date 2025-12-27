@@ -1,19 +1,19 @@
 import eslint from '@eslint/js';
+import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 import prettierlint from 'eslint-plugin-prettier/recommended';
 
-export default tseslint.config(
+export default defineConfig(
   eslint.configs.recommended,
   tseslint.configs.strictTypeChecked,
   tseslint.configs.stylisticTypeChecked,
   prettierlint,
   {
-    ignores: ['.expo/*', 'node_modules/*', 'android/*', 'ios/*', 'web-build/*', '*.config.js'],
+    ignores: ['.expo/*', 'node_modules/*', 'android/*', 'ios/*', 'web-build/*', '*.config.{js,ts}'],
   },
   {
     languageOptions: {
       parserOptions: {
-        project: true,
         projectService: true,
         tsconfigRootDir: import.meta.dirname,
       },
@@ -35,7 +35,7 @@ export default tseslint.config(
       '@typescript-eslint/no-unused-vars': [
         'error',
         {
-          args: 'all',
+          args: 'after-used',
           argsIgnorePattern: '^_',
           caughtErrors: 'all',
           caughtErrorsIgnorePattern: '^_',

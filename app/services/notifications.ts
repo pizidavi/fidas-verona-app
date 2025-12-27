@@ -9,7 +9,7 @@ import { BACKGROUND_TASK, NOTIFICATION_CHANNEL } from '../types/enums';
 
 // Others
 import notifee from '@notifee/react-native';
-import * as BackgroundFetch from 'expo-background-fetch';
+import * as BackgroundTask from 'expo-background-task';
 import { isTaskRegisteredAsync } from 'expo-task-manager';
 import { t } from 'i18next';
 import { checkNotifications, requestNotifications } from 'react-native-permissions';
@@ -17,7 +17,7 @@ import { checkNotifications, requestNotifications } from 'react-native-permissio
 const registerBackgroundTask = async () => {
   const isTaskRegistered = await isTaskRegisteredAsync(BACKGROUND_TASK.REFRESH_USER);
   if (isTaskRegistered)
-    await BackgroundFetch.unregisterTaskAsync(BACKGROUND_TASK.REFRESH_USER)
+    await BackgroundTask.unregisterTaskAsync(BACKGROUND_TASK.REFRESH_USER)
       .then(() => {
         appLog.debug(`Task ${BACKGROUND_TASK.REFRESH_USER} unregistered`);
       })
@@ -25,14 +25,12 @@ const registerBackgroundTask = async () => {
         appLog.warn(`Task ${BACKGROUND_TASK.REFRESH_USER} unregistration failed:`, error);
       });
 
-  BackgroundFetch.registerTaskAsync(BACKGROUND_TASK.REFRESH_USER, {
+  BackgroundTask.registerTaskAsync(BACKGROUND_TASK.REFRESH_USER, {
     minimumInterval: BACKGROUND_TASK_INTERVALS[BACKGROUND_TASK.REFRESH_USER],
-    stopOnTerminate: false,
-    startOnBoot: true,
   })
     .then(() => {
       appLog.debug(
-        `Task ${BACKGROUND_TASK.REFRESH_USER} registered with interval ${BACKGROUND_TASK_INTERVALS[BACKGROUND_TASK.REFRESH_USER]} seconds`,
+        `Task ${BACKGROUND_TASK.REFRESH_USER} registered with interval ${BACKGROUND_TASK_INTERVALS[BACKGROUND_TASK.REFRESH_USER]} minutes`,
       );
     })
     .catch(error => {

@@ -17,5 +17,5 @@
   "useTabs": false,
   "vueIndentScriptAndStyle": false,
   "plugins": ["prettier-plugin-tailwindcss"],
-  "tailwindFunctions": ["twMerge", "clx"]
+  "tailwindFunctions": ["clx"]
 }

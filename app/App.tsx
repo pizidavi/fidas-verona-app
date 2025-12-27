@@ -6,22 +6,17 @@ import { StatusBar, StyleSheet } from 'react-native';
 import useOnResume from './hooks/useOnResume';
 
 // Api
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 
 // Components
 import Navigation from './components/navigation/Navigation';
 
+// Config
+import { queryClient } from './config/clients';
+
 // Others
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 60 * 1000,
-    },
-  },
-});
 
 function App() {
   // Hooks
@@ -38,7 +33,7 @@ function Providers() {
       <QueryClientProvider client={queryClient}>
         <StatusBar translucent backgroundColor='transparent' />
         <SafeAreaProvider>
-          <SafeAreaView edges={['bottom', 'left', 'right']} style={styles.main}>
+          <SafeAreaView edges={['left', 'right']} style={styles.main}>
             <App />
           </SafeAreaView>
         </SafeAreaProvider>

@@ -22,7 +22,7 @@ export const APP_ENV = process.env.EXPO_PUBLIC_APP_ENV ?? 'development';
 export const APP_VERSION = version;
 
 export const BACKGROUND_TASK_INTERVALS: Record<BACKGROUND_TASK, number> = {
-  [BACKGROUND_TASK.REFRESH_USER]: __DEV__ ? 60 : 60 * 60 * 8,
+  [BACKGROUND_TASK.REFRESH_USER]: __DEV__ ? 1 : 60 * 8,
 };
 
 export const DONATIONS_ACHIEVEMENTS: Record<

@@ -2,6 +2,9 @@
 import { type ReactNode, useMemo } from 'react';
 import { ScrollView, View, type ViewProps, type ScrollViewProps } from 'react-native';
 
+// Hooks
+import useBottomTabBarHeight from '../hooks/useBottomTabBarHeight';
+
 // Utils
 import { clx } from '../utils/utils';
 
@@ -15,7 +18,7 @@ type BaseScreenProps = {
       as: 'view';
     } & ViewProps)
   | ({
-      as: 'scroll';
+      as?: 'scroll';
     } & ScrollViewProps)
 );
 
@@ -24,26 +27,36 @@ type BaseScreenProps = {
  * @param props
  */
 function BaseScreen(props: BaseScreenProps) {
-  const { children, as = 'view', className, ...rest } = props;
+  const { children, as = 'scroll', className, ...rest } = props;
 
   // Hooks
   const inset = useSafeAreaInsets();
+  let tabBarHeight = 0;
+  try {
+    tabBarHeight = useBottomTabBarHeight();
+  } catch {
+    tabBarHeight = 0;
+  }
 
   // Memos
   const mainStyle = useMemo(
     () => ({
       paddingTop: inset.top,
-      paddingBottom: inset.bottom,
+      paddingBottom: tabBarHeight > 0 ? 0 : inset.bottom,
       paddingLeft: inset.left,
       paddingRight: inset.right,
     }),
-    [inset],
+    [inset, tabBarHeight],
   );
 
   // Render
   return (
     <View className='flex-1 bg-secondary-100' style={mainStyle}>
-      {as === 'scroll' ? (
+      {as === 'view' ? (
+        <View className={clx('flex-1 p-5', className)} {...rest}>
+          {children}
+        </View>
+      ) : (
         <ScrollView
           bounces={false}
           automaticallyAdjustKeyboardInsets={true}
@@ -52,10 +65,6 @@ function BaseScreen(props: BaseScreenProps) {
         >
           {children}
         </ScrollView>
-      ) : (
-        <View className={clx('flex-1 p-5', className)} {...rest}>
-          {children}
-        </View>
       )}
     </View>
   );

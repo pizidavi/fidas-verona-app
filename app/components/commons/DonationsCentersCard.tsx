@@ -68,9 +68,9 @@ function DonationsCentersCard({ onEditPress }: DonationsCentersCardProps) {
       </View>
       <View className='gap-3'>
         {favoriteDonationsCenters && favoriteDonationsCenters.length > 0 ? (
-          favoriteDonationsCenters.map((donationsCenter, index) => (
+          favoriteDonationsCenters.map(donationsCenter => (
             <DonationsCenterCard
-              key={index}
+              key={donationsCenter.id}
               donationsCenter={donationsCenter}
               onBookmarkPress={handleBookmarkPress}
             />

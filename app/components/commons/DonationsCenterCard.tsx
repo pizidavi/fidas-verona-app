@@ -1,6 +1,6 @@
 // React
 import { useCallback, useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 // Store
 import { useConfigStore } from '../../store';
@@ -53,7 +53,7 @@ function DonationsCenterCard({ donationsCenter, onBookmarkPress }: DonationsCent
           avoidTranslation
         />
         <LocaleText text={donationsCenter.address} avoidTranslation />
-        <View className='flex-row flex-wrap' style={styles.contactContainer}>
+        <View className='flex-row flex-wrap items-start gap-x-2'>
           {donationsCenter.phone1 && (
             <LocaleText className='font-semibold' text={donationsCenter.phone1} avoidTranslation />
           )}
@@ -79,11 +79,5 @@ function DonationsCenterCard({ donationsCenter, onBookmarkPress }: DonationsCent
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  contactContainer: {
-    columnGap: 8,
-  },
-});
 
 export default DonationsCenterCard;

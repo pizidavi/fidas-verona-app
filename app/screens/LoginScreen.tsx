@@ -21,7 +21,7 @@ function LoginScreen() {
 
   // Render
   return (
-    <BaseScreen as='scroll' className='gap-5 p-5'>
+    <BaseScreen className='gap-5 p-5'>
       <View className='flex-row justify-center'>
         <Logo size={100} />
       </View>

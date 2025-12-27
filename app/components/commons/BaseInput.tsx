@@ -22,7 +22,7 @@ export type BaseInputProps = {
   /** Description */
   description?: LocaleTextProps['text'];
   /** Icon */
-  icon?: (props: any) => JSX.Element;
+  icon?: (props: { size?: number; color?: string; className?: string }) => React.JSX.Element;
   /** Custom component type */
   as?: ComponentType<TextInputProps>;
   /** Validator | Not working with defaultValue */

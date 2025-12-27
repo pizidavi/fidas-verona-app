@@ -12,7 +12,7 @@ import { userBackgroundTask } from './app/services/background-task';
 import * as Crypto from 'expo-crypto';
 import * as TaskManager from 'expo-task-manager';
 
-// eslint-disable-next-line no-undef
+// @ts-expect-error use expo-crypto as global crypto
 global.crypto = Crypto;
 
 TaskManager.defineTask(BACKGROUND_TASK.REFRESH_USER, userBackgroundTask);

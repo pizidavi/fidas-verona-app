@@ -3,14 +3,11 @@
     "name": "FIDAS Verona",
     "slug": "fidas-verona-app",
     "owner": "pizidavi",
-    "runtimeVersion": "2.3.0",
+    "runtimeVersion": "2.4.0",
     "icon": "./assets/ic_launcher.png",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "androidNavigationBar": {
-      "backgroundColor": "#ffffff"
-    },
     "platforms": ["android", "ios"],
     "android": {
       "package": "it.fidasverona",
@@ -21,7 +18,9 @@
         "monochromeImage": "./assets/ic_launcher_monochrome.png",
         "backgroundColor": "#ffffff"
       },
-      "permissions": ["android.permission.POST_NOTIFICATIONS"]
+      "permissions": ["android.permission.POST_NOTIFICATIONS"],
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false
     },
     "ios": {},
     "plugins": [
@@ -41,7 +40,8 @@
         }
       ],
       "expo-localization",
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-background-task"
     ],
     "splash": {
       "image": "./assets/ic_launcher.png",

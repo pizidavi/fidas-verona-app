@@ -1,28 +1,24 @@
 // Others
+import type { ConfigContext } from 'expo/config';
 import { version } from './package.json';
 
 const env = process.env.EXPO_PUBLIC_APP_ENV || 'development';
 
-module.exports = ({ config }) => {
-  return {
-    ...config,
-    name: getAppName(config.name),
-    version,
-    android: {
-      ...config.android,
-      package: getPackageName(config.android.package),
-    },
-    ios: {
-      ...config.ios,
-      bundleIdentifier: getBundleIdentifier(config.ios.bundleIdentifier),
-    },
-  };
-};
+module.exports = ({ config }: ConfigContext) => ({
+  ...config,
+  name: getAppName(config.name),
+  version,
+  android: {
+    ...config.android,
+    package: getPackageName(config.android?.package),
+  },
+  ios: {
+    ...config.ios,
+    bundleIdentifier: getBundleIdentifier(config.ios?.bundleIdentifier),
+  },
+});
 
-/**
- * @param {string} name
- */
-function getAppName(name) {
+function getAppName(name: string | undefined = '') {
   if (env === 'development') {
     return `${name} (Dev)`;
   } else if (env === 'preview') {
@@ -31,10 +27,7 @@ function getAppName(name) {
   return name;
 }
 
-/**
- * @param {string | undefined} packageName
- */
-function getPackageName(packageName) {
+function getPackageName(packageName: string | undefined) {
   if (!packageName) return packageName;
   if (env === 'development') {
     return `${packageName}.dev`;
@@ -44,10 +37,7 @@ function getPackageName(packageName) {
   return packageName;
 }
 
-/**
- * @param {string | undefined} bundleIdentifier
- */
-function getBundleIdentifier(bundleIdentifier) {
+function getBundleIdentifier(bundleIdentifier: string | undefined) {
   if (!bundleIdentifier) return bundleIdentifier;
   if (env === 'development') {
     return `${bundleIdentifier}.dev`;

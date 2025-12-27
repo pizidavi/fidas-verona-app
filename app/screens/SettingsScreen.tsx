@@ -100,7 +100,7 @@ function SettingsScreen() {
 
   // Render
   return (
-    <BaseScreen as='scroll' className='gap-5 p-5'>
+    <BaseScreen className='gap-5 p-5'>
       <Header
         headerRight={
           <BaseIcon

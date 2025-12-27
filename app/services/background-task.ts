@@ -13,7 +13,7 @@ import { NOTIFICATION_CHANNEL, STORAGE_KEY } from '../types/enums';
 
 // Others
 import notifee from '@notifee/react-native';
-import { BackgroundFetchResult } from 'expo-background-fetch';
+import { BackgroundTaskResult } from 'expo-background-task';
 import { t } from 'i18next';
 
 export const userBackgroundTask = async () => {
@@ -40,9 +40,9 @@ export const userBackgroundTask = async () => {
 
     LocalStorage.setItem(STORAGE_KEY.LAST_BACKGROUND_TASK_REFRESH_USER, new Date().toISOString());
 
-    return BackgroundFetchResult.NewData;
+    return BackgroundTaskResult.Success;
   } catch (error) {
     appLog.error('Background task error', error);
-    return BackgroundFetchResult.Failed;
+    return BackgroundTaskResult.Failed;
   }
 };
