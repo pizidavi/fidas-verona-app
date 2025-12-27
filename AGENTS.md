@@ -5,7 +5,7 @@ These instructions help AI agents work productively in this Expo React Native ap
 ## Overview
 
 - Purpose: Mobile app for FIDAS Verona donors; fetches donor data, donation stats, centers, and provides background notifications.
-- Stack: Expo + React Native + TypeScript, React Navigation, Zustand, React Query, i18next, NativeWind/Tailwind, Axios, Notifee, Expo Background Task/Task Manager, MMKV storage.
+- Stack: Expo + React Native + TypeScript, React Navigation, Zustand, React Query, i18next, Uniwind/Tailwind CSS v4, Axios, Notifee, Expo Background Task/Task Manager, MMKV storage.
 - Entry points: [index.ts](./index.ts) registers background tasks and bootstraps App; [app/App.tsx](./app/App.tsx) provides providers and navigation.
 
 ### Commands
@@ -28,7 +28,7 @@ These instructions help AI agents work productively in this Expo React Native ap
 - Global state: [app/store/index.ts](./app/store/index.ts) uses Zustand with persisted MMKV storage via [app/store/local.ts](./app/store/local.ts). `logout()` clears MMKV, SecureStore, and unregisters background tasks.
 - Navigation: [app/components/navigation/Navigation.tsx](./app/components/navigation/Navigation.tsx) toggles between [app/views/AuthView.tsx](./app/views/AuthView.tsx) and [app/views/UnauthView.tsx](./app/views/UnauthView.tsx) based on `useAuthStore.user`.
 - Localization: [app/locales/index.ts](./app/locales/index.ts) configures i18next with auto device language detection.
-- Styling: Tailwind via NativeWind; colors in [colors.js](./colors.js), global styles imported by [index.ts](./index.ts).
+- Styling: Tailwind CSS v4 via Uniwind; colors defined in [global.css](./global.css) using CSS variables, global styles imported by [index.ts](./index.ts).
 
 ### Background Tasks & Notifications
 

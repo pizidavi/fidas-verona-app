@@ -10,7 +10,15 @@ export default defineConfig(
   tseslint.configs.stylisticTypeChecked,
   prettierlint,
   {
-    ignores: ['.expo/*', 'node_modules/*', 'android/*', 'ios/*', 'web-build/*', '*.config.{js,ts}'],
+    ignores: [
+      '.expo/*',
+      'node_modules/*',
+      'android/*',
+      'ios/*',
+      'web-build/*',
+      '*.config.{js,ts}',
+      'uniwind-types.d.ts',
+    ],
   },
   {
     languageOptions: {

@@ -1,0 +1,12 @@
+@import 'tailwindcss';
+@import 'uniwind';
+
+@config '../tailwind.config.js';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+  --font-size-6xl: 3.75rem;
+}

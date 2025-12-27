@@ -15,7 +15,10 @@ function Card(props: CardProps) {
   // Render
   return (
     <View
-      className={clx('gap-3 rounded-xl bg-white p-5 shadow shadow-secondary-300', props.className)}
+      className={clx(
+        'gap-3 rounded-xl bg-white p-5 shadow-xs shadow-secondary-300/40',
+        props.className,
+      )}
     >
       {props.children}
     </View>

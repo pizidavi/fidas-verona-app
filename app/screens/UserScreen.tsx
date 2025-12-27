@@ -59,7 +59,7 @@ function UserScreen() {
       <View className='items-center gap-2'>
         <LocaleText
           text={user.name}
-          className='text-3xl font-bold capitalize text-secondary-500'
+          className='text-3xl font-bold text-secondary-500 capitalize'
           avoidTranslation
         />
       </View>

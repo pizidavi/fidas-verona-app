@@ -1,5 +1,6 @@
 import { useNavigation } from '@react-navigation/native';
 import { ChevronLeftIcon } from 'lucide-react-native';
+import { useMemo } from 'react';
 import { View } from 'react-native';
 import colors from '../../../colors';
 import type { AppNavigationProp } from '../../types/navigation';
@@ -18,7 +19,9 @@ type HeaderProps = {
 function Header({ back, headerRight }: HeaderProps) {
   // Hooks
   const navigation = useNavigation<AppNavigationProp>();
-  const canGoBack = back ?? navigation.canGoBack();
+
+  // Memos
+  const canGoBack = useMemo(() => back ?? navigation.canGoBack(), [back]);
 
   // Render
   return (

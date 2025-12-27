@@ -94,7 +94,7 @@ function SettingsScreen() {
       />
       <View className='items-center gap-2'>
         <LocaleText
-          className='text-3xl font-bold capitalize text-secondary-500'
+          className='text-3xl font-bold text-secondary-500 capitalize'
           text='settings:title'
         />
       </View>

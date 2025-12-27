@@ -1,6 +1,6 @@
 import axios, { AxiosError, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios';
 import * as SecureStore from 'expo-secure-store';
-import { API_URL, LEGACY_API_URL } from '../config/constants';
+import { API_URL, DEVICE_ID, LEGACY_API_URL } from '../config/constants';
 import { SECURE_STORAGE_KEY } from '../types/enums';
 import { apiLog } from '../utils/logger';
 
@@ -24,7 +24,7 @@ const requestInterceptor = (request: InternalAxiosRequestConfig) => {
 const appendAccessHeaderInterceptor = (request: InternalAxiosRequestConfig) => {
   const token = SecureStore.getItem(SECURE_STORAGE_KEY.TOKEN);
   if (token) request.headers.Authorization = token;
-  request.headers['x-device-id'] = 'fidas-app';
+  request.headers['x-device-id'] = DEVICE_ID;
   return request;
 };
 

@@ -43,7 +43,7 @@ function HomeScreen() {
         <LocaleText
           text='messages:hello'
           values={{ name: user.name }}
-          className='text-3xl font-bold capitalize text-secondary-500'
+          className='text-3xl font-bold text-secondary-500 capitalize'
         />
       </View>
       <TotalDonationsCard donationsNumber={user.donations_count} gender={user.gender} />

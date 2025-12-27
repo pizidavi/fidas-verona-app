@@ -22,7 +22,7 @@ function DonationsCentersScreen() {
       <Header />
       <View>
         <LocaleText
-          className='text-3xl font-bold capitalize text-secondary-500'
+          className='text-3xl font-bold text-secondary-500 capitalize'
           text='messages:whereDonate'
         />
       </View>

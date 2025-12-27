@@ -28,7 +28,7 @@ function DonationsScreen() {
       <Header back={false} />
       <View>
         <LocaleText
-          className='text-3xl font-bold capitalize text-secondary-500'
+          className='text-3xl font-bold text-secondary-500 capitalize'
           text='donations:title'
         />
       </View>
@@ -36,7 +36,7 @@ function DonationsScreen() {
         <Card className='aspect-square flex-1 items-center justify-center bg-secondary-500'>
           <LocaleText
             text='general:totals'
-            className='text-2xl font-bold uppercase text-secondary-300'
+            className='text-2xl font-bold text-secondary-300 uppercase'
           />
           <LocaleText
             text={user.donations_count}
@@ -48,7 +48,7 @@ function DonationsScreen() {
           <LocaleText
             text='general:in'
             values={{ year: currentYear }}
-            className='text-2xl font-bold uppercase text-secondary-500'
+            className='text-2xl font-bold text-secondary-500 uppercase'
           />
           <LocaleText
             text={donationsInCurrentYear}

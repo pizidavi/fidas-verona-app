@@ -51,7 +51,7 @@ function DonationsCentersCard({ onEditPress }: DonationsCentersCardProps) {
         <BaseIcon
           icon={PencilIcon}
           size={18}
-          className='absolute right-0 top-[-5]'
+          className='absolute top-[-5] right-0'
           onPress={onEditPress}
         />
       </View>

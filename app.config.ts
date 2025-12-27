@@ -15,6 +15,7 @@ module.exports = ({ config }: ConfigContext) => ({
     ...config.ios,
     bundleIdentifier: getBundleIdentifier(config.ios?.bundleIdentifier),
   },
+  plugins: getPlugins(config.plugins),
 });
 
 function getAppName(name: string | undefined = '') {
@@ -44,4 +45,14 @@ function getBundleIdentifier(bundleIdentifier: string | undefined) {
     return `${bundleIdentifier}.preview`;
   }
   return bundleIdentifier;
+}
+
+function getPlugins(plugins: (string | [] | [string] | [string, any])[] | undefined) {
+  plugins = plugins || [];
+
+  if (env === 'development') {
+    plugins.push(['expo-dev-client', { launchMode: 'most-recent' }]);
+  }
+
+  return plugins;
 }

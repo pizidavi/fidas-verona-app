@@ -3,7 +3,7 @@
     "name": "FIDAS Verona",
     "slug": "fidas-verona-app",
     "owner": "pizidavi",
-    "runtimeVersion": "2.4.0",
+    "runtimeVersion": "2.5.0",
     "icon": "./assets/ic_launcher.png",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -22,7 +22,10 @@
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
-    "ios": {},
+    "ios": {
+      "bundleIdentifier": "it.fidasverona",
+      "supportsTablet": false
+    },
     "plugins": [
       [
         "react-native-permissions",

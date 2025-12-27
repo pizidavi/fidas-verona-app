@@ -9,6 +9,8 @@
     "dev": "expo start -c -d",
     "android": "expo run:android",
     "ios": "expo run:ios",
+    "android:build": "eas build --profile preview --platform android --local --clear-cache --non-interactive",
+    "ios:build": "eas build --profile preview --platform ios --local --clear-cache --non-interactive",
     "typecheck": "tsc --noEmit",
     "format": "prettier . --write",
     "lint": "eslint . --no-error-on-unmatched-pattern --no-warn-ignored --report-unused-disable-directives"
@@ -18,7 +20,7 @@
     "@react-navigation/bottom-tabs": "^7.9.0",
     "@react-navigation/native": "^7.1.26",
     "@react-navigation/native-stack": "^7.9.0",
-    "@tanstack/react-query": "^5.90.12",
+    "@tanstack/react-query": "^5.90.16",
     "axios": "^1.13.2",
     "expo": "~54.0.30",
     "expo-background-task": "~1.0.10",
@@ -32,7 +34,6 @@
     "expo-updates": "~29.0.15",
     "i18next": "^25.7.3",
     "lucide-react-native": "^0.562.0",
-    "nativewind": "^4.2.1",
     "react": "19.1.0",
     "react-i18next": "^16.5.0",
     "react-native": "0.81.5",
@@ -46,8 +47,9 @@
     "react-native-screens": "~4.16.0",
     "react-native-svg": "15.12.1",
     "react-native-worklets": "0.5.1",
-    "tailwind-merge": "^2.5.5",
-    "tailwindcss": "^3.4.16",
+    "tailwind-merge": "^3.4.0",
+    "tailwindcss": "^4.1.18",
+    "uniwind": "^1.2.2",
     "zustand": "^5.0.9"
   },
   "devDependencies": {

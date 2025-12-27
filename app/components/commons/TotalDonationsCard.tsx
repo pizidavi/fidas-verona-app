@@ -58,7 +58,7 @@ function TotalDonationsCard({ donationsNumber, gender }: TotalDonationsCardProps
           className='text-5xl font-bold text-primary-500'
           avoidTranslation
         />
-        <LocaleText text='messages:totalDonations' className='lowercase text-dark-300' />
+        <LocaleText text='messages:totalDonations' className='text-dark-300 lowercase' />
       </View>
       <View className='w-2/3 items-center gap-1'>
         <LocaleText text='messages:nextAchievement' className='font-bold' />
@@ -66,7 +66,7 @@ function TotalDonationsCard({ donationsNumber, gender }: TotalDonationsCardProps
         <LocaleText
           text='general:donations'
           values={{ count: nextAchievement }}
-          className='lowercase text-dark-300'
+          className='text-dark-300 lowercase'
         />
       </View>
     </Card>

@@ -4,3 +4,6 @@ dist/
 web-build/
 android/
 ios/
+
+yarn.lock
+uniwind-types.d.ts

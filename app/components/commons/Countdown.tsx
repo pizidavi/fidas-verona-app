@@ -58,7 +58,7 @@ function Countdown({ targetDate }: CountdownProps) {
             className='text-5xl font-bold text-primary-500'
             avoidTranslation
           />
-          <LocaleText text='general:months' className='text-sm uppercase text-dark-300' />
+          <LocaleText text='general:months' className='text-sm text-dark-300 uppercase' />
         </View>
       )}
       {timeLeft.days !== undefined && (
@@ -68,7 +68,7 @@ function Countdown({ targetDate }: CountdownProps) {
             className='text-5xl font-bold text-primary-500'
             avoidTranslation
           />
-          <LocaleText text='general:days' className='text-sm uppercase text-dark-300' />
+          <LocaleText text='general:days' className='text-sm text-dark-300 uppercase' />
         </View>
       )}
       {timeLeft.hours !== undefined && (
@@ -78,7 +78,7 @@ function Countdown({ targetDate }: CountdownProps) {
             className='text-5xl font-bold text-primary-500'
             avoidTranslation
           />
-          <LocaleText text='general:hours' className='text-sm uppercase text-dark-300' />
+          <LocaleText text='general:hours' className='text-sm text-dark-300 uppercase' />
         </View>
       )}
     </View>

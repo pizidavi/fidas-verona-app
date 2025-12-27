@@ -1,5 +1,6 @@
 import axios from 'axios';
 import * as SecureStore from 'expo-secure-store';
+import { DEVICE_ID } from '../config/constants';
 import { GET_DONATIONS, GET_DONOR, POST_LOGIN } from '../config/endpoint';
 import { useAuthStore } from '../store';
 import { setLocalAuth } from '../store/local';
@@ -15,11 +16,11 @@ export const postLogin = async (variables: {
   passwordSHA256: string;
 }): Promise<User> => {
   try {
-    // await unauthAxios.post<BaseResponse<void>>(POST_REGISTER_DEVICE, { dev: 'fidas-app' });
+    // await unauthAxios.post<BaseResponse<void>>(POST_REGISTER_DEVICE, { dev: DEVICE_ID });
     const response = await unauthAxios.post<LoginResponse>(POST_LOGIN, {
       usr: variables.username,
       pwd: variables.passwordSHA256,
-      dev: 'fidas-app',
+      dev: DEVICE_ID,
     });
 
     SecureStore.setItem(SECURE_STORAGE_KEY.TOKEN, response.data.token);
