@@ -1,19 +1,10 @@
-// React
 import { ActivityIndicator, View } from 'react-native';
-
-// Store
-import { useAuthStore } from '../store';
-
-// Screens
-import BaseScreen from './BaseScreen';
-
-// Components
+import colors from '../../colors';
 import LocaleText from '../components/commons/LocaleText';
 import LoginForm from '../components/forms/LoginForm';
 import Logo from '../components/icons/Logo';
-
-// Others
-import colors from '../../colors';
+import { useAuthStore } from '../store';
+import BaseScreen from './BaseScreen';
 
 function LoginScreen() {
   // Global state

@@ -1,19 +1,12 @@
-// React
 import { useMemo } from 'react';
 import { Text, View } from 'react-native';
-
-// Components
+import type { Donation, User } from '../../types/entities';
+import { formateDate } from '../../utils/formatters';
+import { getNextDonationDate } from '../../utils/utils';
 import Badge, { BADGE_THEME } from './Badge';
 import Card from './Card';
 import Countdown from './Countdown';
 import LocaleText from './LocaleText';
-
-// Utils
-import { formateDate } from '../../utils/formatters';
-import { getNextDonationDate } from '../../utils/utils';
-
-// Types
-import type { Donation, User } from '../../types/entities';
 
 type NextDonationCardProps = {
   donations: Donation[];

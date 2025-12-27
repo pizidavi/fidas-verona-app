@@ -1,22 +1,11 @@
-// React
+import { BookmarkIcon, BookmarkPlusIcon } from 'lucide-react-native';
 import { useCallback, useMemo } from 'react';
 import { View } from 'react-native';
-
-// Store
+import colors from '../../../colors';
 import { useConfigStore } from '../../store';
-
-// Components
+import type { DonationsCenter } from '../../types/entities';
 import BaseIcon from './BaseIcon';
 import LocaleText from './LocaleText';
-
-// Assets
-import { BookmarkIcon, BookmarkPlusIcon } from 'lucide-react-native';
-
-// Types
-import type { DonationsCenter } from '../../types/entities';
-
-// Others
-import colors from '../../../colors';
 
 type DonationsCenterCardProps = {
   /** DonationCenter */

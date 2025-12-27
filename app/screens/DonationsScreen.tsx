@@ -1,21 +1,12 @@
-// React
 import { useMemo } from 'react';
 import { View } from 'react-native';
-
-// Store
-import { useAuthStore } from '../store';
-
-// Screens
-import BaseScreen from './BaseScreen';
-
-// Components
 import Badge, { BADGE_THEME } from '../components/commons/Badge';
 import Card from '../components/commons/Card';
 import LocaleText from '../components/commons/LocaleText';
 import Header from '../components/navigation/Header';
-
-// Utils
+import { useAuthStore } from '../store';
 import { formateDate } from '../utils/formatters';
+import BaseScreen from './BaseScreen';
 
 function DonationsScreen() {
   // Global states

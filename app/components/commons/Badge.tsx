@@ -1,12 +1,7 @@
-// React
 import { useMemo } from 'react';
 import { View } from 'react-native';
-
-// Components
-import LocaleText from './LocaleText';
-
-// Utils
 import { clx } from '../../utils/utils';
+import LocaleText from './LocaleText';
 
 export enum BADGE_THEME {
   SA,

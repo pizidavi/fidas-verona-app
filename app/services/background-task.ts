@@ -1,20 +1,11 @@
-// Store
-import { useAuthStore } from '../store';
-import { getUnsafeLocalAuth, LocalStorage } from '../store/local';
-
-// Api
-import { postLogin } from '../api/AuthManager';
-
-// Utils
-import { appLog } from '../utils/logger';
-
-// Types
-import { NOTIFICATION_CHANNEL, STORAGE_KEY } from '../types/enums';
-
-// Others
 import notifee from '@notifee/react-native';
 import { BackgroundTaskResult } from 'expo-background-task';
 import { t } from 'i18next';
+import { postLogin } from '../api/AuthManager';
+import { useAuthStore } from '../store';
+import { LocalStorage, getUnsafeLocalAuth } from '../store/local';
+import { NOTIFICATION_CHANNEL, STORAGE_KEY } from '../types/enums';
+import { appLog } from '../utils/logger';
 
 export const userBackgroundTask = async () => {
   try {

@@ -1,15 +1,8 @@
-// React
+import { NavigationContainer } from '@react-navigation/native';
 import { useMemo } from 'react';
-
-// Store
 import { useAuthStore } from '../../store';
-
-// Views
 import AuthView from '../../views/AuthView';
 import UnauthView from '../../views/UnauthView';
-
-// Navigation
-import { NavigationContainer } from '@react-navigation/native';
 
 /**
  * Navigation component

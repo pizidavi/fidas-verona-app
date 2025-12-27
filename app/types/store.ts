@@ -1,4 +1,3 @@
-// Types
 import type { Company, User } from './entities';
 
 export type ConfigStore = {

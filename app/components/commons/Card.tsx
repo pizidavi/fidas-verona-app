@@ -1,8 +1,5 @@
-// React
 import { type ReactNode } from 'react';
 import { View } from 'react-native';
-
-// Utils
 import { clx } from '../../utils/utils';
 
 type CardProps = {

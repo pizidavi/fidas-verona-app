@@ -1,20 +1,11 @@
-// React
 import { useCallback } from 'react';
 import { View } from 'react-native';
-
-// Store
-import { useConfigStore, useDataStore } from '../store';
-
-// Screens
-import BaseScreen from './BaseScreen';
-
-// Components
 import DonationsCenterCard from '../components/commons/DonationsCenterCard';
 import LocaleText from '../components/commons/LocaleText';
 import Header from '../components/navigation/Header';
-
-// Types
+import { useConfigStore, useDataStore } from '../store';
 import type { DonationsCenter } from '../types/entities';
+import BaseScreen from './BaseScreen';
 
 function DonationsCentersScreen() {
   // Global state

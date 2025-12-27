@@ -1,39 +1,20 @@
-// React
+import { useNavigation } from '@react-navigation/native';
+import { SettingsIcon } from 'lucide-react-native';
 import { useMemo } from 'react';
 import { View } from 'react-native';
-
-// Store
-import { useAuthStore } from '../store';
-
-// Screens
-import BaseScreen from './BaseScreen';
-
-// Components
+import colors from '../../colors';
 import AchievementCard from '../components/commons/AchievementCard';
 import BaseIcon from '../components/commons/BaseIcon';
 import Card from '../components/commons/Card';
 import LocaleText from '../components/commons/LocaleText';
 import Header from '../components/navigation/Header';
-
-// Navigation
-import { useNavigation } from '@react-navigation/native';
-
-// Config
 import { DONATIONS_ACHIEVEMENTS } from '../config/constants';
-
-// Utils
-import { formateDate } from '../utils/formatters';
-
-// Assets
-import { SettingsIcon } from 'lucide-react-native';
-
-// Types
+import type { Dictionary } from '../locales';
+import { useAuthStore } from '../store';
 import type { HomeNavigationProp } from '../types/navigation';
 import type { Achievement } from '../types/structs';
-
-// Others
-import colors from '../../colors';
-import type { Dictionary } from '../locales';
+import { formateDate } from '../utils/formatters';
+import BaseScreen from './BaseScreen';
 
 function UserScreen() {
   // Hooks

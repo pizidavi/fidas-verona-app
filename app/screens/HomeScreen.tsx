@@ -1,32 +1,17 @@
-// React
+import { useNavigation } from '@react-navigation/native';
+import { UserIcon } from 'lucide-react-native';
 import { useCallback } from 'react';
 import { View } from 'react-native';
-
-// Store
-import { useAuthStore } from '../store';
-
-// Screens
-import BaseScreen from './BaseScreen';
-
-// Components
+import colors from '../../colors';
 import BaseIcon from '../components/commons/BaseIcon';
 import DonationsCentersCard from '../components/commons/DonationsCentersCard';
 import LocaleText from '../components/commons/LocaleText';
 import NextDonationCard from '../components/commons/NextDonationCard';
 import TotalDonationsCard from '../components/commons/TotalDonationsCard';
 import Header from '../components/navigation/Header';
-
-// Navigation
-import { useNavigation } from '@react-navigation/native';
-
-// Assets
-import { UserIcon } from 'lucide-react-native';
-
-// Types
+import { useAuthStore } from '../store';
 import type { HomeNavigationProp } from '../types/navigation';
-
-// Others
-import colors from '../../colors';
+import BaseScreen from './BaseScreen';
 
 function HomeScreen() {
   // Hooks

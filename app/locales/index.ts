@@ -1,15 +1,10 @@
-// Utils
-import { appLog } from '../utils/logger';
-
-// Types
+import { getLocales } from 'expo-localization';
+import i18n, { type CustomTypeOptions, type ParseKeys } from 'i18next';
+import { initReactI18next } from 'react-i18next';
 import { LANGUAGE } from '../types/enums';
-
-// Others
+import { appLog } from '../utils/logger';
 import english from './en.json';
 import italian from './it.json';
-import i18n, { type CustomTypeOptions, type ParseKeys } from 'i18next';
-import { getLocales } from 'expo-localization';
-import { initReactI18next } from 'react-i18next';
 
 const resources = {
   [LANGUAGE.EN]: english,

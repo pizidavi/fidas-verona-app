@@ -1,10 +1,5 @@
-// Screens
-import LoginScreen from '../screens/LoginScreen';
-
-// Navigation
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-
-// Types
+import LoginScreen from '../screens/LoginScreen';
 import type { RootStackParamList } from '../types/navigation';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();

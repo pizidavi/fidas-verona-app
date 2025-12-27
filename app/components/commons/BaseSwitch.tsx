@@ -1,8 +1,5 @@
-// React
 import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react';
 import { Switch, type SwitchProps } from 'react-native';
-
-// Others
 import colors from '../../../colors';
 
 type BaseSwitchProps = {

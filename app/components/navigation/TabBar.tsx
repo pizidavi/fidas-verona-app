@@ -1,14 +1,7 @@
-// React
-import { TouchableOpacity, View } from 'react-native';
-
-// Components
-import LocaleText from '../commons/LocaleText';
-
-// Navigation
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
-
-// Others
+import { TouchableOpacity, View } from 'react-native';
 import colors from '../../../colors';
+import LocaleText from '../commons/LocaleText';
 
 /**
  * TabBar component

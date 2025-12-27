@@ -1,24 +1,13 @@
-// React
+import { PencilIcon } from 'lucide-react-native';
 import { useCallback, useMemo } from 'react';
 import { View } from 'react-native';
-
-// Store
 import { useConfigStore, useDataStore } from '../../store';
-
-// Components
+import type { DonationsCenter } from '../../types/entities';
+import { showAlert } from '../../utils/alert';
 import BaseIcon from './BaseIcon';
 import Card from './Card';
 import DonationsCenterCard from './DonationsCenterCard';
 import LocaleText from './LocaleText';
-
-// Utils
-import { showAlert } from '../../utils/alert';
-
-// Assets
-import { PencilIcon } from 'lucide-react-native';
-
-// Types
-import type { DonationsCenter } from '../../types/entities';
 
 type DonationsCentersCardProps = {
   onEditPress?: () => void;

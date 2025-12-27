@@ -1,5 +1,4 @@
-// Assets
-import Svg, { Path, type SvgProps } from 'react-native-svg';
+import { Path, Svg, type SvgProps } from 'react-native-svg';
 
 function GithubIcon(props: SvgProps & { size?: number }) {
   const { size } = props;

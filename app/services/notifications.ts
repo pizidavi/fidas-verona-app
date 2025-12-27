@@ -1,18 +1,11 @@
-// Config
-import { BACKGROUND_TASK_INTERVALS } from '../config/constants';
-
-// Utils
-import { appLog } from '../utils/logger';
-
-// Types
-import { BACKGROUND_TASK, NOTIFICATION_CHANNEL } from '../types/enums';
-
-// Others
 import notifee from '@notifee/react-native';
 import * as BackgroundTask from 'expo-background-task';
 import { isTaskRegisteredAsync } from 'expo-task-manager';
 import { t } from 'i18next';
 import { checkNotifications, requestNotifications } from 'react-native-permissions';
+import { BACKGROUND_TASK_INTERVALS } from '../config/constants';
+import { BACKGROUND_TASK, NOTIFICATION_CHANNEL } from '../types/enums';
+import { appLog } from '../utils/logger';
 
 const registerBackgroundTask = async () => {
   const isTaskRegistered = await isTaskRegisteredAsync(BACKGROUND_TASK.REFRESH_USER);

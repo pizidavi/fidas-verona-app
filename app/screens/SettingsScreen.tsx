@@ -1,44 +1,25 @@
-// React
+import notifee, { AuthorizationStatus } from '@notifee/react-native';
+import * as Updates from 'expo-updates';
+import { LogOutIcon } from 'lucide-react-native';
 import { useCallback, useEffect, useRef } from 'react';
 import { Linking, Pressable, View } from 'react-native';
-
-// Hooks
-import useOnForegroundEffect from '../hooks/useOnForeground';
-
-// Store
-import { useAuthStore } from '../store';
-import { LocalStorage } from '../store/local';
-
-// Screens
-import BaseScreen from './BaseScreen';
-
-// Components
+import { openSettings, requestNotifications } from 'react-native-permissions';
+import colors from '../../colors';
 import BaseIcon from '../components/commons/BaseIcon';
 import BaseSwitch, { type BaseSwitchRef } from '../components/commons/BaseSwitch';
 import Card from '../components/commons/Card';
 import LocaleText from '../components/commons/LocaleText';
 import GithubIcon from '../components/icons/Github';
 import Header from '../components/navigation/Header';
-
-// Config
 import { APP_ENV, APP_VERSION, REPOSITORY_URL } from '../config/constants';
-
-// Utils
+import useOnForegroundEffect from '../hooks/useOnForeground';
+import { registerNotifications } from '../services/notifications';
+import { useAuthStore } from '../store';
+import { LocalStorage } from '../store/local';
+import { STORAGE_KEY } from '../types/enums';
 import { showAlert } from '../utils/alert';
 import { formateDate } from '../utils/formatters';
-
-// Assets
-import { LogOutIcon } from 'lucide-react-native';
-
-// Types
-import { STORAGE_KEY } from '../types/enums';
-
-// Others
-import colors from '../../colors';
-import notifee, { AuthorizationStatus } from '@notifee/react-native';
-import * as Updates from 'expo-updates';
-import { registerNotifications } from '../services/notifications';
-import { requestNotifications, openSettings } from 'react-native-permissions';
+import BaseScreen from './BaseScreen';
 
 function SettingsScreen() {
   const lastRefreshUserUpdate = LocalStorage.getItem(STORAGE_KEY.LAST_BACKGROUND_TASK_REFRESH_USER);

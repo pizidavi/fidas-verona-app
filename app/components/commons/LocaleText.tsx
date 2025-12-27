@@ -1,13 +1,8 @@
-// React
 import { useCallback, useMemo } from 'react';
-import { Text, type TextProps } from 'react-native';
-
-// Utils
-import { clx } from '../../utils/utils';
-
-// Others
-import { type Dictionary } from '../../locales';
 import { Trans, useTranslation } from 'react-i18next';
+import { Text, type TextProps } from 'react-native';
+import { type Dictionary } from '../../locales';
+import { clx } from '../../utils/utils';
 
 export type LocaleTextProps<T extends boolean = false> = {
   /** Text */

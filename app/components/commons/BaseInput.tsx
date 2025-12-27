@@ -1,20 +1,11 @@
-// React
-import { type ComponentType, useCallback, useMemo, useState } from 'react';
-import { TextInput, type TextInputProps, View } from 'react-native';
-
-// Components
-import LocaleText, { type LocaleTextProps } from './LocaleText';
-
-// Utils
-import { clx } from '../../utils/utils';
-
-// Assets
 import { EyeIcon, EyeOffIcon } from 'lucide-react-native';
-
-// Others
+import { type ComponentType, useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { TextInput, type TextInputProps, View } from 'react-native';
 import colors from '../../../colors';
 import type { Dictionary } from '../../locales';
-import { useTranslation } from 'react-i18next';
+import { clx } from '../../utils/utils';
+import LocaleText, { type LocaleTextProps } from './LocaleText';
 
 export type BaseInputProps = {
   /** Top title */

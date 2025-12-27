@@ -1,9 +1,6 @@
-// React
-import { Alert } from 'react-native';
-
-// Others
-import type { Dictionary } from '../locales';
 import { t } from 'i18next';
+import { Alert } from 'react-native';
+import type { Dictionary } from '../locales';
 
 export const showAlert = (
   title: Dictionary,

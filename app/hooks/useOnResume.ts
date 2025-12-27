@@ -1,26 +1,15 @@
-// React
+import { channel } from 'expo-updates';
 import { useCallback, useEffect } from 'react';
 import { Linking, StatusBar } from 'react-native';
-
-// Store
-import { useAuthStore } from '../store';
-import { getUnsafeLocalAuth } from '../store/local';
-
-// Api
 import { postLogin } from '../api/AuthManager';
 import { getLatestPreRelease, getLatestRelease } from '../api/SyncManager';
-
-// Config
 import { APP_VERSION } from '../config/constants';
-
-// Utils
+import { useAuthStore } from '../store';
+import { getUnsafeLocalAuth } from '../store/local';
 import { showAlert } from '../utils/alert';
 import { handleStandardError } from '../utils/api';
 import { appLog } from '../utils/logger';
 import { versionToNumber } from '../utils/utils';
-
-// Others
-import { channel } from 'expo-updates';
 
 /**
  * OnResume hook

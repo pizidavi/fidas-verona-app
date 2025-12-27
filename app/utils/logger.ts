@@ -1,4 +1,3 @@
-// Others
 import { consoleTransport, logger } from 'react-native-logs';
 
 const log = logger.createLogger({
@@ -16,4 +15,4 @@ const log = logger.createLogger({
 const apiLog = log.extend('API');
 const appLog = log.extend('APP');
 
-export { log, apiLog, appLog };
+export { apiLog, appLog, log };

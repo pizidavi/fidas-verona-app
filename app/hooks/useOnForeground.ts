@@ -1,4 +1,3 @@
-// React
 import type { DependencyList } from 'react';
 import { useEffect, useRef } from 'react';
 import { AppState } from 'react-native';

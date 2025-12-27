@@ -1,4 +1,3 @@
-// Others
 import { AxiosError } from 'axios';
 
 export abstract class AppError extends Error {}

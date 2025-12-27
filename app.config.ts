@@ -1,4 +1,3 @@
-// Others
 import type { ConfigContext } from 'expo/config';
 import { version } from './package.json';
 

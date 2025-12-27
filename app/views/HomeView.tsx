@@ -1,17 +1,8 @@
-// Screens
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { AlignJustifyIcon, HomeIcon } from 'lucide-react-native';
+import TabBar from '../components/navigation/TabBar';
 import DonationsScreen from '../screens/DonationsScreen';
 import HomeScreen from '../screens/HomeScreen';
-
-// Components
-import TabBar from '../components/navigation/TabBar';
-
-// Navigation
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-
-// Assets
-import { AlignJustifyIcon, HomeIcon } from 'lucide-react-native';
-
-// Types
 import type { BottomTabParamList } from '../types/navigation';
 
 const Tab = createBottomTabNavigator<BottomTabParamList>();

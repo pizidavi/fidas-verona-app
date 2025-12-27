@@ -1,14 +1,9 @@
-// Utils
-import { appLog } from '../utils/logger';
-
-// Types
+import * as SecureStore from 'expo-secure-store';
+import { MMKVLoader } from 'react-native-mmkv-storage';
 import type { Auth } from '../types/entities';
 import { SECURE_STORAGE_KEY } from '../types/enums';
 import { NoLocalAuthError } from '../types/errors';
-
-// Others
-import * as SecureStore from 'expo-secure-store';
-import { MMKVLoader } from 'react-native-mmkv-storage';
+import { appLog } from '../utils/logger';
 
 const MMKV = new MMKVLoader().initialize();
 

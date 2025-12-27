@@ -1,15 +1,10 @@
-// Config
+import { type ClassNameValue, twMerge } from 'tailwind-merge';
 import {
   PI_DONATION_INTERVAL,
   PL_DONATION_INTERVAL,
   SA_DONATION_INTERVAL,
 } from '../config/constants';
-
-// Types
 import type { Donation, User } from '../types/entities';
-
-// Others
-import { type ClassNameValue, twMerge } from 'tailwind-merge';
 
 /**
  * Sleep

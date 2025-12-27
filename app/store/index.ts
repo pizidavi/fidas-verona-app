@@ -1,16 +1,11 @@
-// Store
-import { LocalStorage } from './local';
-import { create } from 'zustand';
-import { createJSONStorage, persist } from 'zustand/middleware';
-
-// Types
-import type { AuthStore, ConfigStore, DataStore } from '../types/store';
-import { BACKGROUND_TASK, SECURE_STORAGE_KEY } from '../types/enums';
-
-// Others
 import { unregisterTaskAsync } from 'expo-background-task';
 import { deleteItemAsync } from 'expo-secure-store';
 import { isTaskRegisteredAsync } from 'expo-task-manager';
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
+import { BACKGROUND_TASK, SECURE_STORAGE_KEY } from '../types/enums';
+import type { AuthStore, ConfigStore, DataStore } from '../types/store';
+import { LocalStorage } from './local';
 
 export const useAuthStore = create(
   persist<AuthStore>(

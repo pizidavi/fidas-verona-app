@@ -1,18 +1,9 @@
-// React
+import { LockIcon, TrophyIcon } from 'lucide-react-native';
 import { View } from 'react-native';
-
-// Components
+import type { Achievement } from '../../types/structs';
+import { clx } from '../../utils/utils';
 import Card from './Card';
 import LocaleText from './LocaleText';
-
-// Utils
-import { clx } from '../../utils/utils';
-
-// Assets
-import { TrophyIcon, LockIcon } from 'lucide-react-native';
-
-// Types
-import type { Achievement } from '../../types/structs';
 
 type AchievementCardProps = {
   /** Achievement */

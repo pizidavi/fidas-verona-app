@@ -1,7 +1,4 @@
-// Assets
 import type { SvgProps } from 'react-native-svg';
-
-// Others
 import type { Dictionary } from '../locales';
 
 export type UrlParam = {

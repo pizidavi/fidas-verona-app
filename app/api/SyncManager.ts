@@ -1,23 +1,12 @@
-// Store
-import { useDataStore } from '../store';
-
-// Api
-import { legacyUnauthAxios } from './axios';
-
-// Config
+import axios, { AxiosError } from 'axios';
 import { LEGACY_COMPANY_ID, REPOSITORY_URL } from '../config/constants';
 import { GET_COMPANY, GET_LATEST_RELEASE, GET_RELEASES } from '../config/endpoint';
-
-// Utils
-import { parseUrl } from '../utils/api';
-
-// Types
+import { useDataStore } from '../store';
 import type { Company } from '../types/entities';
-import type { CompanyResponse, GithubReleaseResponse } from '../types/responses';
 import { InternalApplicationError } from '../types/errors';
-
-// Others
-import axios, { AxiosError } from 'axios';
+import type { CompanyResponse, GithubReleaseResponse } from '../types/responses';
+import { parseUrl } from '../utils/api';
+import { legacyUnauthAxios } from './axios';
 
 export const getCompany = async (): Promise<Company> => {
   const url = parseUrl(GET_COMPANY, [{ key: 'companyId', value: LEGACY_COMPANY_ID }]);

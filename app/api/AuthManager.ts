@@ -1,25 +1,14 @@
-// Store
-import { useAuthStore } from '../store';
-import { setLocalAuth } from '../store/local';
-
-// Api
-import { authAxios, unauthAxios } from './axios';
-
-// Config
-import { GET_DONATIONS, GET_DONOR, POST_LOGIN } from '../config/endpoint';
-
-// Utils
-import { stringToDate } from '../utils/formatters';
-
-// Types
-import type { User } from '../types/entities';
-import type { LoginResponse, DonationsResponse, DonorResponse } from '../types/responses';
-import { SECURE_STORAGE_KEY } from '../types/enums';
-import { InternalApplicationError } from '../types/errors';
-
-// Others
 import axios from 'axios';
 import * as SecureStore from 'expo-secure-store';
+import { GET_DONATIONS, GET_DONOR, POST_LOGIN } from '../config/endpoint';
+import { useAuthStore } from '../store';
+import { setLocalAuth } from '../store/local';
+import type { User } from '../types/entities';
+import { SECURE_STORAGE_KEY } from '../types/enums';
+import { InternalApplicationError } from '../types/errors';
+import type { DonationsResponse, DonorResponse, LoginResponse } from '../types/responses';
+import { stringToDate } from '../utils/formatters';
+import { authAxios, unauthAxios } from './axios';
 
 export const postLogin = async (variables: {
   username: string;

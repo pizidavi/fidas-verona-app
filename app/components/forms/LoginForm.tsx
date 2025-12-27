@@ -1,25 +1,16 @@
-// React
+import { useMutation } from '@tanstack/react-query';
 import { useCallback, useRef } from 'react';
 import { Linking, View } from 'react-native';
-
-// Api
 import { postLogin } from '../../api/AuthManager';
 import { getCompany } from '../../api/SyncManager';
-import { useMutation } from '@tanstack/react-query';
-
-// Components
-import BaseButton from '../commons/BaseButton';
-import BaseInput from '../commons/BaseInput';
-import LocaleText from '../commons/LocaleText';
-
-// Config
 import { DEV_PASSWORD, DEV_USERNAME, FORGOT_PASSWORD_URL } from '../../config/constants';
-
-// Utils
 import { showAlert } from '../../utils/alert';
 import { generateHash, handleStandardError } from '../../utils/api';
 import { appLog } from '../../utils/logger';
 import { validateRequired } from '../../utils/validators';
+import BaseButton from '../commons/BaseButton';
+import BaseInput from '../commons/BaseInput';
+import LocaleText from '../commons/LocaleText';
 
 /**
  * Login form

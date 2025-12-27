@@ -1,14 +1,7 @@
-// React
-import { TouchableOpacity } from 'react-native';
-
-// Utils
-import { clx } from '../../utils/utils';
-
-// Assets
 import type { LucideIcon, LucideProps } from 'lucide-react-native';
-
-// Others
+import { TouchableOpacity } from 'react-native';
 import colors from '../../../colors';
+import { clx } from '../../utils/utils';
 
 type BaseIconProps = {
   icon: LucideIcon;

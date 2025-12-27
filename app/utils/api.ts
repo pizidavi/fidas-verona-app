@@ -1,10 +1,7 @@
-// Types
-import type { UrlParam } from '../types/structs';
-import { AppError } from '../types/errors';
-
-// Others
 import axios, { type AxiosError } from 'axios';
 import * as Crypto from 'expo-crypto';
+import { AppError } from '../types/errors';
+import type { UrlParam } from '../types/structs';
 
 export const parseUrl = (url: string, params: UrlParam[] = []) => {
   let parsedUrl = url;

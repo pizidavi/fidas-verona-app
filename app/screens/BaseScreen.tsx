@@ -1,15 +1,8 @@
-// React
 import { type ReactNode, useMemo } from 'react';
-import { ScrollView, View, type ViewProps, type ScrollViewProps } from 'react-native';
-
-// Hooks
-import useBottomTabBarHeight from '../hooks/useBottomTabBarHeight';
-
-// Utils
-import { clx } from '../utils/utils';
-
-// Others
+import { ScrollView, type ScrollViewProps, View, type ViewProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import useBottomTabBarHeight from '../hooks/useBottomTabBarHeight';
+import { clx } from '../utils/utils';
 
 type BaseScreenProps = {
   children: ReactNode;

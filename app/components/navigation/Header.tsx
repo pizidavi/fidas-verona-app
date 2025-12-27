@@ -1,21 +1,10 @@
-// React
+import { useNavigation } from '@react-navigation/native';
+import { ChevronLeftIcon } from 'lucide-react-native';
 import { View } from 'react-native';
-
-// Components
+import colors from '../../../colors';
+import type { AppNavigationProp } from '../../types/navigation';
 import BaseIcon from '../commons/BaseIcon';
 import Logo from '../icons/Logo';
-
-// Navigation
-import { useNavigation } from '@react-navigation/native';
-
-// Assets
-import { ChevronLeftIcon } from 'lucide-react-native';
-
-// Types
-import type { AppNavigationProp } from '../../types/navigation';
-
-// Others
-import colors from '../../../colors';
 
 type HeaderProps = {
   back?: boolean;

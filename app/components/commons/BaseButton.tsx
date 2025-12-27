@@ -1,16 +1,9 @@
-// React
 import { useMemo } from 'react';
 import { ActivityIndicator, TouchableOpacity, View } from 'react-native';
-
-// Components
-import LocaleText from './LocaleText';
-
-// Utils
-import { clx } from '../../utils/utils';
-
-// Others
 import colors from '../../../colors';
 import type { Dictionary } from '../../locales';
+import { clx } from '../../utils/utils';
+import LocaleText from './LocaleText';
 
 type BaseButtonProps = {
   /** Text */

@@ -1,4 +1,3 @@
-// Assets
 import { Path, Svg, type SvgProps } from 'react-native-svg';
 
 function Logo(props: SvgProps & { size?: number }) {

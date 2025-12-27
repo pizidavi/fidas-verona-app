@@ -1,9 +1,6 @@
-// Types
+import { version } from '../../package.json';
 import type { User } from '../types/entities';
 import { ACHIEVEMENT, BACKGROUND_TASK, type ENV } from '../types/enums';
-
-// Others
-import { version } from '../../package.json';
 
 // eslint-disable-next-line no-var
 declare var process: {

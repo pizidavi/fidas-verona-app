@@ -1,4 +1,3 @@
-// React
 import { useMemo } from 'react';
 import { type DimensionValue, View } from 'react-native';
 

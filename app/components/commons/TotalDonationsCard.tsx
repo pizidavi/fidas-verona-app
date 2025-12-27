@@ -1,17 +1,10 @@
-// React
 import { useMemo } from 'react';
 import { View } from 'react-native';
-
-// Components
+import { DONATIONS_ACHIEVEMENTS } from '../../config/constants';
+import type { User } from '../../types/entities';
 import Card from './Card';
 import LocaleText from './LocaleText';
 import ProgressBar from './ProgressBar';
-
-// Config
-import { DONATIONS_ACHIEVEMENTS } from '../../config/constants';
-
-// Types
-import type { User } from '../../types/entities';
 
 type TotalDonationsCardProps = {
   donationsNumber: number;

@@ -1,23 +1,12 @@
-// React
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
-
-// Views
-import HomeView from './HomeView';
-
-// Screens
 import DonationsCentersScreen from '../screens/DonationsCentersScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import UserScreen from '../screens/UserScreen';
-
-// Navigation
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-
-// Types
-import type { HomeStackParamList } from '../types/navigation';
-
-// Others
 import { registerNotifications } from '../services/notifications';
+import type { HomeStackParamList } from '../types/navigation';
+import HomeView from './HomeView';
 
 const Stack = createNativeStackNavigator<HomeStackParamList>();
 
