@@ -2,7 +2,6 @@
   "recommendations": [
     "dbaeumer.vscode-eslint",
     "esbenp.prettier-vscode",
-    "bradlc.vscode-tailwindcss",
-    "Lokalise.i18n-ally"
+    "bradlc.vscode-tailwindcss"
   ]
 }

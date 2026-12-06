@@ -4,11 +4,5 @@
   },
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.formatOnSave": true,
-  "i18n-ally.annotationDelimiter": ":",
-  "i18n-ally.indent": 2,
-  "i18n-ally.keystyle": "nested",
-  "i18n-ally.localesPaths": ["app/locales"],
-  "i18n-ally.regex.usageMatchAppend": ["'([a-zA-Z0-9]+:[a-zA-Z0-9]+)+'"],
-  "i18n-ally.sortKeys": true,
-  "typescript.tsdk": "node_modules/typescript/lib"
+  "js/ts.tsdk.path": "node_modules/typescript/lib"
 }

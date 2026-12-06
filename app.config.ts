@@ -1,9 +1,10 @@
-import type { ConfigContext } from 'expo/config';
+import type { ConfigContext, ExpoConfig } from 'expo/config';
 import { version } from './package.json';
 
 const env = process.env.EXPO_PUBLIC_APP_ENV || 'development';
 
-module.exports = ({ config }: ConfigContext) => ({
+//@ts-expect-error missing node types
+module.exports = ({ config }: ConfigContext): Partial<ExpoConfig> => ({
   ...config,
   name: getAppName(config.name),
   version,
