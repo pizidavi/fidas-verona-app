@@ -1,6 +1,5 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useEffect } from 'react';
-import { Platform } from 'react-native';
 import DonationsCentersScreen from '../screens/DonationsCentersScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import UserScreen from '../screens/UserScreen';
@@ -26,7 +25,6 @@ function AuthView() {
       screenOptions={{
         headerShown: false,
         freezeOnBlur: true,
-        animation: Platform.select({ ios: 'ios_from_right', android: 'fade' }),
       }}
     >
       <Stack.Screen name='HomeView' component={HomeView} />

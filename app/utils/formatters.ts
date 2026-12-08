@@ -31,3 +31,9 @@ export const stringToDate = (date: string, format: string, delimiter: string): D
   const month = dateItems[monthIndex] - 1;
   return new Date(dateItems[yearIndex], month, dateItems[dayIndex]);
 };
+
+export const capitalizeString = (str: string) =>
+  str
+    .split(' ')
+    .map(word => word.charAt(0).toLocaleUpperCase() + word.slice(1).toLocaleLowerCase())
+    .join(' ');

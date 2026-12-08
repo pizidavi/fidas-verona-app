@@ -27,7 +27,7 @@ git clone https://github.com/pizidavi/fidas-verona-app.git
 Go to the project directory and install the dependencies
 
 ```bash
-yarn install
+pnpm install
 ```
 
 ### Environment setup
@@ -56,7 +56,7 @@ This app use custom native code, [Expo Development Build](https://docs.expo.dev/
 ### Start application
 
 ```bash
-yarn dev
+pnpm run dev
 ```
 
 ## License

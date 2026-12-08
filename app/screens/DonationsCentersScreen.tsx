@@ -27,9 +27,9 @@ function DonationsCentersScreen() {
         />
       </View>
       <View className='gap-5'>
-        {company?.donationsCenters.map((donationCenter, index) => (
+        {company?.donationsCenters.map(donationCenter => (
           <DonationsCenterCard
-            key={index}
+            key={donationCenter.id}
             donationsCenter={donationCenter}
             onBookmarkPress={handleSavePress}
           />

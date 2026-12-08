@@ -16,12 +16,7 @@ function useOnForegroundEffect(effect: () => void, deps?: DependencyList) {
   // Effects
   useEffect(() => {
     const subscription = AppState.addEventListener('change', nextAppState => {
-      if (
-        // eslint-disable-next-line @typescript-eslint/prefer-regexp-exec
-        appState.current.match(/inactive|background/) &&
-        nextAppState === 'active'
-      )
-        effect();
+      if (appState.current?.match(/inactive|background/) && nextAppState === 'active') effect();
       appState.current = nextAppState;
     });
 

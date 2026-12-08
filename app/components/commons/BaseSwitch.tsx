@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react';
+import { forwardRef, useCallback, useImperativeHandle, useState } from 'react';
 import { Switch, type SwitchProps } from 'react-native';
 import colors from '../../../colors';
 
@@ -20,9 +20,6 @@ function BaseSwitch(props: BaseSwitchProps, forwardedRef: React.ForwardedRef<Bas
 
   // State
   const [value, setValue] = useState(defaultValue);
-
-  // References
-  const switchRef = useRef<Switch>(null);
 
   // Callbacks
   const handleValueChange = useCallback(
@@ -46,7 +43,6 @@ function BaseSwitch(props: BaseSwitchProps, forwardedRef: React.ForwardedRef<Bas
   // Render
   return (
     <Switch
-      ref={switchRef}
       value={value}
       onValueChange={handleValueChange}
       thumbColor={colors.secondary.DEFAULT}

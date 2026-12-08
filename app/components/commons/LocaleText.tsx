@@ -47,8 +47,8 @@ function LocaleText<T extends boolean = false>(props: LocaleTextProps<T>) {
     <BaseText>{text}</BaseText>
   ) : (
     <Trans
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-      i18nKey={text.toString() as any}
+      //@ts-expect-error this string is guaranteed to be a key in the dictionary
+      i18nKey={text.toString()}
       values={translatedValues}
       components={components}
       parent={BaseText}

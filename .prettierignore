@@ -5,5 +5,5 @@ web-build/
 android/
 ios/
 
-yarn.lock
+pnpm-lock.yaml
 uniwind-types.d.ts

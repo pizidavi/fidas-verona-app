@@ -38,13 +38,13 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22.x
-          cache: yarn
+          node-version: 24.x
+          cache: pnpm
 
       - name: Setup EAS
         uses: expo/expo-github-action@v8
         with:
-          eas-version: 16
+          eas-version: 20
           token: ${{ secrets.EXPO_TOKEN }}
 
       - name: Set environment variables
@@ -55,7 +55,7 @@ jobs:
           "\(.key)=\(.value)"' >> $GITHUB_ENV
 
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
 
       - name: Publish update
         run: eas update --channel production --auto --clear-cache --non-interactive

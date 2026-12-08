@@ -16,7 +16,7 @@ export default defineConfig(
       'android/*',
       'ios/*',
       'web-build/*',
-      '*.config.{js,ts}',
+      '*.config.{js,ts,mjs}',
       'uniwind-types.d.ts',
     ],
   },
@@ -65,6 +65,7 @@ export default defineConfig(
       '@typescript-eslint/no-non-null-assertion': 'off',
       '@typescript-eslint/no-unnecessary-condition': 'off',
       '@typescript-eslint/no-unsafe-argument': 'off',
+      '@typescript-eslint/no-unsafe-enum-assignment': 'off',
       '@typescript-eslint/no-unused-vars': [
         'error',
         {

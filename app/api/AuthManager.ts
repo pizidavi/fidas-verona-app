@@ -8,7 +8,7 @@ import type { User } from '../types/entities';
 import { SECURE_STORAGE_KEY } from '../types/enums';
 import { InternalApplicationError } from '../types/errors';
 import type { DonationsResponse, DonorResponse, LoginResponse } from '../types/responses';
-import { stringToDate } from '../utils/formatters';
+import { capitalizeString, stringToDate } from '../utils/formatters';
 import { authAxios, unauthAxios } from './axios';
 
 export const postLogin = async (variables: {
@@ -45,7 +45,7 @@ export const getUser = async (): Promise<User> => {
     const donationsData = donationsResponse.data.data;
 
     const user: User = {
-      name: donorData.fullName,
+      name: capitalizeString(donorData.fullName),
       gender: donorData.sex as User['gender'],
       email: donorData.address.email,
       phone: donorData.address.phone,

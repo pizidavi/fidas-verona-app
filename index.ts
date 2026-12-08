@@ -12,7 +12,7 @@ import * as Crypto from 'expo-crypto';
 import * as TaskManager from 'expo-task-manager';
 
 // @ts-expect-error use expo-crypto as global crypto
-global.crypto = Crypto;
+globalThis.crypto = Crypto;
 
 TaskManager.defineTask(BACKGROUND_TASK.REFRESH_USER, userBackgroundTask);
 

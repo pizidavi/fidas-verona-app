@@ -1,9 +1,10 @@
 import { channel } from 'expo-updates';
 import { useCallback, useEffect } from 'react';
-import { Linking, StatusBar } from 'react-native';
+import { Linking } from 'react-native';
 import { postLogin } from '../api/AuthManager';
 import { getLatestPreRelease, getLatestRelease } from '../api/SyncManager';
 import { APP_VERSION } from '../config/constants';
+import type { Dictionary } from '../locales';
 import { useAuthStore } from '../store';
 import { getUnsafeLocalAuth } from '../store/local';
 import { showAlert } from '../utils/alert';
@@ -52,7 +53,7 @@ function useOnResume() {
         if (currentVersion < newVersion)
           showAlert(
             'general:update',
-            ['messages:updateAvailable', `v${APP_VERSION} ⇾ v${version}` as any],
+            ['messages:updateAvailable', `v${APP_VERSION} ⇾ v${version}` as Dictionary],
             [
               { text: 'general:later', style: 'cancel' },
               {
@@ -69,10 +70,6 @@ function useOnResume() {
   useEffect(() => {
     refreshOnStartup();
     if (!__DEV__) searchAppUpdate();
-  }, []);
-
-  useEffect(() => {
-    StatusBar.setBarStyle('dark-content');
   }, []);
 }
 
