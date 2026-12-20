@@ -1,9 +1,8 @@
-import notifee, { AuthorizationStatus } from '@notifee/react-native';
 import * as Updates from 'expo-updates';
 import { LogOutIcon } from 'lucide-react-native';
 import { useCallback, useEffect, useRef } from 'react';
 import { Linking, Pressable, View } from 'react-native';
-import { openSettings, requestNotifications } from 'react-native-permissions';
+import { checkNotifications, openSettings, requestNotifications } from 'react-native-permissions';
 import colors from '../../colors';
 import BaseIcon from '../components/commons/BaseIcon';
 import BaseSwitch, { type BaseSwitchRef } from '../components/commons/BaseSwitch';
@@ -26,7 +25,6 @@ function SettingsScreen() {
 
   // References
   const notificationStatusSwitchRef = useRef<BaseSwitchRef>(null);
-  const batteryStatusSwitchRef = useRef<BaseSwitchRef>(null);
 
   // Callbacks
   const handleLogoutPress = useCallback(() => {
@@ -42,11 +40,11 @@ function SettingsScreen() {
 
   const handleNotificationsPress = useCallback((value: boolean) => {
     if (!value) {
-      return notifee.openNotificationSettings();
+      return openSettings('notifications');
     }
 
     requestNotifications(['alert', 'badge', 'sound']).then(({ status }) => {
-      if (status === 'blocked') return notifee.openNotificationSettings();
+      if (status === 'blocked') return openSettings('notifications');
     });
   }, []);
 
@@ -54,29 +52,20 @@ function SettingsScreen() {
 
   // Effects
   useEffect(() => {
-    notifee.getNotificationSettings().then(response => {
-      const authorized = response.authorizationStatus === AuthorizationStatus.AUTHORIZED;
-      notificationStatusSwitchRef.current?.setValue(authorized);
-    });
-
-    notifee.isBatteryOptimizationEnabled().then(isEnabled => {
-      batteryStatusSwitchRef.current?.setValue(isEnabled);
+    checkNotifications().then(({ status }) => {
+      notificationStatusSwitchRef.current?.setValue(status === 'granted');
     });
   }, []);
 
   useOnForegroundEffect(
     useCallback(() => {
-      notifee.getNotificationSettings().then(response => {
-        const authorized = response.authorizationStatus === AuthorizationStatus.AUTHORIZED;
+      checkNotifications().then(({ status }) => {
+        const authorized = status === 'granted';
 
         const prev = notificationStatusSwitchRef.current?.getValue();
         notificationStatusSwitchRef.current?.setValue(authorized);
 
         if (!prev && authorized) registerNotifications();
-      });
-
-      notifee.isBatteryOptimizationEnabled().then(isEnabled => {
-        batteryStatusSwitchRef.current?.setValue(isEnabled);
       });
     }, []),
     [],
@@ -103,7 +92,7 @@ function SettingsScreen() {
       </View>
       <Card className='gap-1'>
         <Pressable
-          onPress={() => notifee.openNotificationSettings()}
+          onPress={() => openSettings('notifications')}
           className='flex-row items-center justify-between'
         >
           <LocaleText text='settings:notifications' className='font-bold' />
@@ -120,15 +109,14 @@ function SettingsScreen() {
           </View>
         )}
       </Card>
-      <Card className='gap-1'>
-        <Pressable onPress={handleBatteryPress} className='flex-row items-center justify-between'>
+      <Card>
+        <Pressable onPress={handleBatteryPress} className='gap-1'>
           <LocaleText text='settings:batteryOptimization' className='font-bold' />
-          <BaseSwitch ref={batteryStatusSwitchRef} onValueChange={handleBatteryPress} />
+          <LocaleText
+            text='settings:batteryOptimizationDescription'
+            className='text-sm text-dark-300'
+          />
         </Pressable>
-        <LocaleText
-          text='settings:batteryOptimizationDescription'
-          className='text-sm text-dark-300'
-        />
       </Card>
       <Card>
         <View className='flex-row items-center gap-2'>

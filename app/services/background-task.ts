@@ -1,5 +1,5 @@
-import notifee from '@notifee/react-native';
 import { BackgroundTaskResult } from 'expo-background-task';
+import { scheduleNotificationAsync } from 'expo-notifications';
 import { t } from 'i18next';
 import { postLogin } from '../api/AuthManager';
 import { useAuthStore } from '../store';
@@ -17,14 +17,13 @@ export const userBackgroundTask = async () => {
     const response = await postLogin(auth);
 
     if (user.donations_count !== response.donations_count) {
-      await notifee.displayNotification({
-        title: t('messages:newDonation'),
-        body: t('messages:addedDonationToAccount'),
-        android: {
+      await scheduleNotificationAsync({
+        content: {
+          title: t('messages:newDonation'),
+          body: t('messages:addedDonationToAccount'),
+        },
+        trigger: {
           channelId: NOTIFICATION_CHANNEL.ADDED_DONATION,
-          pressAction: {
-            id: 'default',
-          },
         },
       });
     }

@@ -1,5 +1,5 @@
-import notifee from '@notifee/react-native';
 import * as BackgroundTask from 'expo-background-task';
+import { AndroidImportance, setNotificationChannelAsync } from 'expo-notifications';
 import { isTaskRegisteredAsync } from 'expo-task-manager';
 import { t } from 'i18next';
 import { checkNotifications, requestNotifications } from 'react-native-permissions';
@@ -38,9 +38,9 @@ export const registerNotifications = async () => {
     if (requestResponse.status !== 'granted') return;
   }
 
-  await notifee.createChannel({
-    id: NOTIFICATION_CHANNEL.ADDED_DONATION,
+  await setNotificationChannelAsync(NOTIFICATION_CHANNEL.ADDED_DONATION, {
     name: t('notifications:addedDonation'),
+    importance: AndroidImportance.DEFAULT,
   });
 
   registerBackgroundTask();

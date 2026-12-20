@@ -31,11 +31,9 @@
         }
       ],
       [
-        "expo-build-properties",
+        "expo-notifications",
         {
-          "android": {
-            "extraMavenRepos": ["../../node_modules/@notifee/react-native/android/libs"]
-          }
+          "enableRemoteNotifications": false
         }
       ],
       "expo-localization",
