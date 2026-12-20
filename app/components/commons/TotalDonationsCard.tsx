@@ -17,27 +17,14 @@ type TotalDonationsCardProps = {
  */
 function TotalDonationsCard({ donationsNumber, gender }: TotalDonationsCardProps) {
   // Memos
-  const lastAchievement = useMemo<number>(() => {
-    const achievements = Object.values(DONATIONS_ACHIEVEMENTS).reduce<number[]>((acc, item) => {
-      acc.push(item.interval[gender]);
-      return acc;
-    }, []);
+  const { lastAchievement, nextAchievement } = useMemo(() => {
+    const achievements = Object.values(DONATIONS_ACHIEVEMENTS).map(item => item.interval[gender]);
+    const nextIndex = achievements.findIndex(achievement => achievement > donationsNumber);
 
-    const index = achievements.findIndex(achievement => achievement > donationsNumber) - 1;
-    if (index < 0) return 0;
-    return achievements[index];
-  }, [donationsNumber, gender]);
-
-  const nextAchievement = useMemo<number>(() => {
-    const achievements = Object.values(DONATIONS_ACHIEVEMENTS).reduce<number[]>((acc, item) => {
-      acc.push(item.interval[gender]);
-      return acc;
-    }, []);
-
-    return (
-      achievements.find(achievement => achievement > donationsNumber) ??
-      (Math.floor(donationsNumber / 10) + 1) * 10
-    );
+    return {
+      lastAchievement: nextIndex > 0 ? achievements[nextIndex - 1] : 0,
+      nextAchievement: achievements[nextIndex] ?? (Math.floor(donationsNumber / 10) + 1) * 10,
+    };
   }, [donationsNumber, gender]);
 
   const nextAchievementProgress = useMemo<number>(

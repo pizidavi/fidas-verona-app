@@ -8,8 +8,6 @@ declare var process: {
 };
 
 export const API_URL = process.env.EXPO_PUBLIC_API_URL!;
-export const LEGACY_API_URL = process.env.EXPO_PUBLIC_LEGACY_API_URL!;
-export const LEGACY_COMPANY_ID = process.env.EXPO_PUBLIC_LEGACY_COMPANY_ID!;
 export const FORGOT_PASSWORD_URL = process.env.EXPO_PUBLIC_FORGOT_PASSWORD_URL!;
 export const REPOSITORY_URL = process.env.EXPO_PUBLIC_REPOSITORY_URL!;
 export const DEV_USERNAME = process.env.EXPO_PUBLIC_DEV_USER;

@@ -1,12 +1,8 @@
 import axios, { AxiosError, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios';
 import * as SecureStore from 'expo-secure-store';
-import { API_URL, DEVICE_ID, LEGACY_API_URL } from '../config/constants';
+import { API_URL, DEVICE_ID } from '../config/constants';
 import { SECURE_STORAGE_KEY } from '../types/enums';
 import { apiLog } from '../utils/logger';
-
-const legacyUnauthAxios = axios.create({
-  baseURL: `${LEGACY_API_URL}/companyrests`,
-});
 
 const unauthAxios = axios.create({
   baseURL: API_URL,
@@ -46,9 +42,6 @@ const errorLoggerInterceptor = (error: AxiosError) => {
   throw error;
 };
 
-legacyUnauthAxios.interceptors.request.use(requestInterceptor);
-legacyUnauthAxios.interceptors.response.use(_ => _, errorLoggerInterceptor);
-
 unauthAxios.interceptors.request.use(requestInterceptor);
 unauthAxios.interceptors.response.use(responseInterceptor, errorLoggerInterceptor);
 
@@ -56,4 +49,4 @@ authAxios.interceptors.request.use(requestInterceptor);
 authAxios.interceptors.request.use(appendAccessHeaderInterceptor);
 authAxios.interceptors.response.use(responseInterceptor, errorLoggerInterceptor);
 
-export { authAxios, legacyUnauthAxios, unauthAxios };
+export { authAxios, unauthAxios };

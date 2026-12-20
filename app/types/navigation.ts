@@ -1,4 +1,4 @@
-import { type NavigatorScreenParams, type Route } from '@react-navigation/native';
+import { type NavigatorScreenParams } from '@react-navigation/native';
 import { type NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 export type RootStackParamList = {
@@ -21,7 +21,5 @@ export type BottomTabParamList = {
   Donations: undefined;
 };
 
-export type AppRoute = Route<keyof RootStackParamList>;
 export type AppNavigationProp = NativeStackNavigationProp<RootStackParamList>;
 export type HomeNavigationProp = NativeStackNavigationProp<HomeStackParamList>;
-export type BottomTapNavigationProp = NativeStackNavigationProp<BottomTabParamList>;

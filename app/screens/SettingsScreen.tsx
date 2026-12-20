@@ -64,20 +64,23 @@ function SettingsScreen() {
     });
   }, []);
 
-  useOnForegroundEffect(() => {
-    notifee.getNotificationSettings().then(response => {
-      const authorized = response.authorizationStatus === AuthorizationStatus.AUTHORIZED;
+  useOnForegroundEffect(
+    useCallback(() => {
+      notifee.getNotificationSettings().then(response => {
+        const authorized = response.authorizationStatus === AuthorizationStatus.AUTHORIZED;
 
-      const prev = notificationStatusSwitchRef.current?.getValue();
-      notificationStatusSwitchRef.current?.setValue(authorized);
+        const prev = notificationStatusSwitchRef.current?.getValue();
+        notificationStatusSwitchRef.current?.setValue(authorized);
 
-      if (!prev && authorized) registerNotifications();
-    });
+        if (!prev && authorized) registerNotifications();
+      });
 
-    notifee.isBatteryOptimizationEnabled().then(isEnabled => {
-      batteryStatusSwitchRef.current?.setValue(isEnabled);
-    });
-  }, []);
+      notifee.isBatteryOptimizationEnabled().then(isEnabled => {
+        batteryStatusSwitchRef.current?.setValue(isEnabled);
+      });
+    }, []),
+    [],
+  );
 
   // Render
   return (

@@ -20,12 +20,9 @@
     "internalApplicationError": "Internal application error",
     "invalidCredentials": "Invalid credentials",
     "networkMissingError": "Network missing",
-    "networkRequestError": "Network request error",
-    "required": "Required",
     "serverUnavailable": "Server unavailable, retry later"
   },
   "general": {
-    "attachments": "Attachments",
     "birthdate": "Birthdate",
     "blood": "Blood",
     "bloodGroup": "Blood group",
@@ -36,8 +33,6 @@
     "donations": "{{count}} Donations",
     "email": "Email",
     "error": "Error",
-    "event": "Event",
-    "gender": "Gender",
     "hours": "Hours",
     "in": "In {{year}}",
     "later": "Later",
@@ -49,10 +44,8 @@
     "pl": "PL",
     "plasma": "Plasma",
     "platelet": "Platelet",
-    "retry": "Retry",
     "sa": "SA",
     "section": "Section",
-    "total": "Total",
     "totals": "Totals",
     "type": "Type",
     "update": "Update",
@@ -64,8 +57,7 @@
   "login": {
     "forgotPassword": "Forgot your password?",
     "login": "Login",
-    "password": "Password",
-    "username": "Username"
+    "password": "Password"
   },
   "messages": {
     "achievements": "Achievements",
@@ -84,9 +76,6 @@
     "updateAvailable": "A new update is available!",
     "whereDonate": "Where you can donate",
     "youPerformed": "You performed"
-  },
-  "news": {
-    "title": "News"
   },
   "notifications": {
     "addedDonation": "Added donation"

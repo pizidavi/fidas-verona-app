@@ -4,7 +4,7 @@ import { isTaskRegisteredAsync } from 'expo-task-manager';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { BACKGROUND_TASK, SECURE_STORAGE_KEY } from '../types/enums';
-import type { AuthStore, ConfigStore, DataStore } from '../types/store';
+import type { AuthStore, ConfigStore } from '../types/store';
 import { LocalStorage } from './local';
 
 export const useAuthStore = create(
@@ -26,19 +26,6 @@ export const useAuthStore = create(
     }),
     {
       name: 'auth-store',
-      storage: createJSONStorage(() => LocalStorage),
-    },
-  ),
-);
-
-export const useDataStore = create(
-  persist<DataStore>(
-    set => ({
-      company: undefined,
-      setCompany: company => set({ company }),
-    }),
-    {
-      name: 'data-store',
       storage: createJSONStorage(() => LocalStorage),
     },
   ),

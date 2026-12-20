@@ -1,0 +1,122 @@
+[
+  {
+    "id": 375,
+    "name": "Borgo Trento",
+    "address": "Piazzale Aristide Stefani, 1 - Verona (VR)",
+    "phone1": "045 8122055",
+    "phone2": "800 310 611",
+    "email": "PRENOTA.TRASFUSIONALE@ULSS9.VENETO.IT"
+  },
+  {
+    "id": 376,
+    "name": "Borgo Roma",
+    "address": "Via delle Menegone, 1 - Verona (VR)",
+    "phone1": "045 8124321",
+    "phone2": "800 310 611",
+    "email": "PRENOTA.TRASFUSIONALE@ULSS9.VENETO.IT"
+  },
+  {
+    "id": 377,
+    "name": "San Bonifacio (ULSS 20)",
+    "address": "Via Circonvallazione - San Bonifacio (VR)",
+    "phone1": "045 6138466",
+    "phone2": "800 310 211",
+    "email": "PRENOTA.TRASFUSIONALE@ULSS9.VENETO.IT"
+  },
+  {
+    "id": 378,
+    "name": "Cologna Veneta (ULSS 20)",
+    "address": "Via Rinascimento - Cologna Veneta (VR)",
+    "phone1": "0442 425099",
+    "phone2": "800 310 611",
+    "email": "PRENOTA.TRASFUSIONALE@ULSS9.VENETO.IT"
+  },
+  {
+    "id": 379,
+    "name": "Tregnago (ULSS 20)",
+    "address": "Via Massalongo, 24 - Tregnago (VR)",
+    "phone1": "045 7807278",
+    "phone2": "800 310 611",
+    "email": "PRENOTA.TRASFUSIONALE@ULSS9.VENETO.IT"
+  },
+  {
+    "id": 381,
+    "name": "Legnago (ULSS 21)",
+    "address": "Via Gianella, 1 - Legnago (VR)",
+    "phone1": "0442 622867",
+    "phone2": "800 310 611",
+    "email": "PRENOTA.TRASFUSIONALE@ULSS9.VENETO.IT"
+  },
+  {
+    "id": 382,
+    "name": "Bovolone (ULSS 21)",
+    "address": "Piazza Fleming, 1 - Bovolone (VR)",
+    "phone1": "045 6999682",
+    "phone2": "800 310 611",
+    "email": "PRENOTA.TRASFUSIONALE@ULSS9.VENETO.IT"
+  },
+  {
+    "id": 383,
+    "name": "Nogara (ULSS 21)",
+    "address": "Via Raffa - Nogara (VR)",
+    "phone1": "0442 537778",
+    "phone2": "800 310 611",
+    "email": "PRENOTA.TRASFUSIONALE@ULSS9.VENETO.IT"
+  },
+  {
+    "id": 384,
+    "name": "Zevio (ULSS 21)",
+    "address": "Via Chiarenzi, 2 - Zevio (VR)",
+    "phone1": "045 6068142",
+    "phone2": "800 310 611",
+    "email": "PRENOTA.TRASFUSIONALE@ULSS9.VENETO.IT"
+  },
+  {
+    "id": 385,
+    "name": "Bussolengo (ULSS 22)",
+    "address": "Via Ospedale, 1 - Bussolengo (VR)",
+    "phone1": "045 6712256",
+    "phone2": "800 310 611",
+    "email": "PRENOTA.TRASFUSIONALE@ULSS9.VENETO.IT"
+  },
+  {
+    "id": 386,
+    "name": "Villafranca (ULSS 22)",
+    "address": "Via Ospedale, 5 - Villafranca di Verona (VR)",
+    "phone1": "045 6338224",
+    "phone2": "800 310 611",
+    "email": "PRENOTA.TRASFUSIONALE@ULSS9.VENETO.IT"
+  },
+  {
+    "id": 387,
+    "name": "Caprino V.se (ULSS 22)",
+    "address": "Via Cappuccini - Caprino Veronese (VR)",
+    "phone1": "045 6207248",
+    "phone2": "800 310 611",
+    "email": "prenota.trasfusionale@aulsslegnago.it"
+  },
+  {
+    "id": 388,
+    "name": "Isola della Scala (ULSS 22)",
+    "address": "Via Roma, 60 - Isola della Scala (VR)",
+    "phone1": "045 6648548",
+    "phone2": "800 310 611",
+    "email": "PRENOTA.TRASFUSIONALE@ULSS9.VENETO.IT"
+  },
+  {
+    "id": 389,
+    "name": "Malcesine (ULSS 22)",
+    "address": "Val di Sogno - Malcesine (VR)",
+    "phone1": "045 6589356",
+    "phone2": "800 310 611",
+    "email": "PRENOTA.TRASFUSIONALE@ULSS9.VENETO.IT"
+  },
+  {
+    "id": 390,
+    "name": "Negrar (ULSS 22)",
+    "address": "Via Sempreboni, 5 - Negrar (VR)",
+    "phone1": "045 6013032",
+    "phone2": "800 310 611",
+    "email": "PRENOTA.TRASFUSIONALE@ULSS9.VENETO.IT"
+  }
+]

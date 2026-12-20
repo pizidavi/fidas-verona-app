@@ -38,8 +38,6 @@ An example `.env.sample` file can be found inside the repository
 | Parameter                         | Required | Type     |
 | :-------------------------------- | :------- | :------- |
 | `EXPO_PUBLIC_API_URL`             | `true`   | `string` |
-| `EXPO_PUBLIC_LEGACY_API_URL`      | `true`   | `string` |
-| `EXPO_PUBLIC_LEGACY_COMPANY_ID`   | `true`   | `number` |
 | `EXPO_PUBLIC_FORGOT_PASSWORD_URL` | `true`   | `string` |
 | `EXPO_PUBLIC_REPOSITORY_URL`      | `true`   | `string` |
 | `EXPO_PUBLIC_DEV_USER`            | `false`  | `string` |

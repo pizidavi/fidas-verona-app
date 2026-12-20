@@ -7,12 +7,6 @@ import {
 import type { Donation, User } from '../types/entities';
 
 /**
- * Sleep
- * @param ms Time to sleep in milliseconds
- */
-export const sleep = (ms = 1000) => new Promise<void>(resolve => setTimeout(resolve, ms));
-
-/**
  * Tailwind classnames merger
  * @param classNames Classnames
  * @return Merged classnames
@@ -20,31 +14,17 @@ export const sleep = (ms = 1000) => new Promise<void>(resolve => setTimeout(reso
 export const clx = (...classNames: ClassNameValue[]) => twMerge(...classNames);
 
 /**
- * Generate random nonce
- * @param length Length
- * @return Nonce
- */
-export const generateNonce = (length = 10) =>
-  [...Array<undefined>(length)].map(() => Math.random().toString(36)[2]).join('');
-
-/**
- * Generate timestamp
- * @return Timestamp YYYY-MM-DDTHH:mm:ssZ
- */
-export const generateTimestamp = () => new Date().toISOString().replace(/\..+/, '') + 'Z';
-
-/**
  * Convert version string to number
  * @param version Version string
  * @return Version number
  */
-export const versionToNumber = (version: string) =>
-  parseInt(
-    version
-      .split('')
-      .filter(c => '0123456789'.includes(c))
-      .join('') || '0',
-  );
+export const versionToNumber = (version: string) => {
+  const [major = 0, minor = 0, patch = 0] = version.split('.').map(part => {
+    const value = parseInt(part);
+    return Number.isNaN(value) ? 0 : value;
+  });
+  return major * 1_000_000 + minor * 1_000 + patch;
+};
 
 /**
  * Get next donation date
@@ -72,16 +52,21 @@ export const getNextDonationDate = (donations: Donation[], gender: User['gender'
     };
   } else {
     const lastSADonation = donations.find(donation => donation.type === 'SA');
-    const lastSADonationDate = new Date(lastSADonation?.date ?? 0);
 
-    nextSADonationDate.setDate(
-      Math.min(
-        lastDonation.date.getDate() + PL_DONATION_INTERVAL[gender],
-        lastSADonationDate.getDate() + SA_DONATION_INTERVAL[gender],
-      ),
-    );
-    nextPLDonationDate.setDate(lastDonation.date.getDate() + SA_DONATION_INTERVAL.M);
-    nextPIDonationDate.setDate(lastDonation.date.getDate() + SA_DONATION_INTERVAL.M);
+    nextSADonationDate.setDate(lastDonation.date.getDate() + PL_DONATION_INTERVAL[gender]);
+    if (lastSADonation) {
+      // next whole blood = earlier of PL interval after last donation and SA interval after
+      // last whole blood; day-of-month comparison is wrong across months, compare times
+      const nextSAFromLastSADonation = new Date(lastSADonation.date);
+      nextSAFromLastSADonation.setDate(
+        nextSAFromLastSADonation.getDate() + SA_DONATION_INTERVAL[gender],
+      );
+      nextSADonationDate.setTime(
+        Math.min(nextSADonationDate.getTime(), nextSAFromLastSADonation.getTime()),
+      );
+    }
+    nextPLDonationDate.setDate(lastDonation.date.getDate() + SA_DONATION_INTERVAL[gender]);
+    nextPIDonationDate.setDate(lastDonation.date.getDate() + SA_DONATION_INTERVAL[gender]);
 
     return {
       nextSADonationDate,

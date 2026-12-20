@@ -1,7 +1,8 @@
 import { PencilIcon } from 'lucide-react-native';
 import { useCallback, useMemo } from 'react';
 import { View } from 'react-native';
-import { useConfigStore, useDataStore } from '../../store';
+import donationsCenters from '../../../assets/data/donationsCenters.json';
+import { useConfigStore } from '../../store';
 import type { DonationsCenter } from '../../types/entities';
 import { showAlert } from '../../utils/alert';
 import BaseIcon from './BaseIcon';
@@ -19,13 +20,12 @@ type DonationsCentersCardProps = {
  */
 function DonationsCentersCard({ onEditPress }: DonationsCentersCardProps) {
   // Global state
-  const donationsCenters = useDataStore(state => state.company?.donationsCenters);
   const favoriteDonationsCentersIds = useConfigStore(state => state.favoriteDonationsCenterIds);
 
   // Memos
   const favoriteDonationsCenters = useMemo(
     () =>
-      donationsCenters?.filter(donationsCenter =>
+      donationsCenters.filter(donationsCenter =>
         favoriteDonationsCentersIds.includes(donationsCenter.id),
       ),
     [donationsCenters, favoriteDonationsCentersIds],
@@ -56,7 +56,7 @@ function DonationsCentersCard({ onEditPress }: DonationsCentersCardProps) {
         />
       </View>
       <View className='gap-3'>
-        {favoriteDonationsCenters && favoriteDonationsCenters.length > 0 ? (
+        {favoriteDonationsCenters.length > 0 ? (
           favoriteDonationsCenters.map(donationsCenter => (
             <DonationsCenterCard
               key={donationsCenter.id}

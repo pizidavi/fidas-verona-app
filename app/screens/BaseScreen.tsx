@@ -24,12 +24,7 @@ function BaseScreen(props: BaseScreenProps) {
 
   // Hooks
   const inset = useSafeAreaInsets();
-  let tabBarHeight = 0;
-  try {
-    tabBarHeight = useBottomTabBarHeight();
-  } catch {
-    tabBarHeight = 0;
-  }
+  const tabBarHeight = useBottomTabBarHeight();
 
   // Memos
   const mainStyle = useMemo(

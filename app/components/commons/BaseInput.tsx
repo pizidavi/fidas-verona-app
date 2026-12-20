@@ -1,5 +1,5 @@
 import { EyeIcon, EyeOffIcon } from 'lucide-react-native';
-import { type ComponentType, useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TextInput, type TextInputProps, View } from 'react-native';
 import colors from '../../../colors';
@@ -14,48 +14,28 @@ export type BaseInputProps = {
   description?: LocaleTextProps['text'];
   /** Icon */
   icon?: (props: { size?: number; color?: string; className?: string }) => React.JSX.Element;
-  /** Custom component type */
-  as?: ComponentType<TextInputProps>;
-  /** Validator | Not working with defaultValue */
-  validator?: (value: string) => Dictionary | undefined;
   /** Placeholder */
   placeholder?: Dictionary;
-} & Omit<TextInputProps, 'placeholder' | 'onBlur'>;
+} & Omit<TextInputProps, 'placeholder'>;
 
 /**
  * Input component
  * @param props
  */
 function BaseInput(props: BaseInputProps) {
-  const {
-    title,
-    description,
-    as: Input = TextInput,
-    placeholder,
-    className,
-    secureTextEntry,
-    value,
-    validator,
-    ...rest
-  } = props;
+  const { title, description, placeholder, className, secureTextEntry, ...rest } = props;
 
   // Hooks
   const { t } = useTranslation();
 
   // State
   const [isSecureText, setIsSecureText] = useState(secureTextEntry);
-  const [touched, setTouched] = useState<boolean>(false);
 
   // Memos
   const inputPlaceholder = useMemo(() => {
     if (placeholder === undefined) return;
     return t(placeholder);
   }, [placeholder]);
-
-  const error = useMemo(() => {
-    if (!validator || value === undefined || !touched) return undefined;
-    return validator(value);
-  }, [validator, value, touched]);
 
   const SecureTextIcon = useMemo(() => (isSecureText ? EyeOffIcon : EyeIcon), [isSecureText]);
 
@@ -70,19 +50,16 @@ function BaseInput(props: BaseInputProps) {
       {title !== undefined && <LocaleText text={title} className='font-semibold text-dark-500' />}
       <View className={clx('flex-row items-center rounded border px-2', className)}>
         {props.icon && <props.icon size={20} color={colors.dark[300]} className='m-1' />}
-        <Input
+        <TextInput
           className='flex-1 py-1 text-lg text-dark-500'
           placeholder={inputPlaceholder}
           secureTextEntry={isSecureText}
-          value={value}
-          onBlur={() => setTouched(true)}
           {...rest}
         />
         {isSecureText !== undefined && (
           <SecureTextIcon color={colors.dark[300]} onPress={handleIconPress} className='ml-1' />
         )}
       </View>
-      {error !== undefined && <LocaleText text={error} className='px-1 text-red-500' />}
       {description !== undefined && <LocaleText text={description} className='text-dark-300' />}
     </View>
   );

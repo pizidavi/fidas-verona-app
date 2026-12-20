@@ -20,12 +20,9 @@
     "internalApplicationError": "Errore interno dell'applicazione",
     "invalidCredentials": "Credenziali non valide",
     "networkMissingError": "Nessuna connessione di rete",
-    "networkRequestError": "Errore nella richiesta",
-    "required": "Obbligatorio",
     "serverUnavailable": "Server non disponibile, riprova più tardi"
   },
   "general": {
-    "attachments": "Allegati",
     "birthdate": "Data di nascita",
     "blood": "Sangue",
     "bloodGroup": "Gruppo sanguigno",
@@ -36,8 +33,6 @@
     "donations": "{{count}} Donazioni",
     "email": "Email",
     "error": "Errore",
-    "event": "Evento",
-    "gender": "Sesso",
     "hours": "Ore",
     "in": "Nel {{year}}",
     "later": "Più tardi",
@@ -49,10 +44,8 @@
     "pl": "PL",
     "plasma": "Plasma",
     "platelet": "Piastrine",
-    "retry": "Riprova",
     "sa": "SA",
     "section": "Sezione provinciale",
-    "total": "Totale",
     "totals": "Totali",
     "type": "Tipologia",
     "update": "Aggiorna",
@@ -64,8 +57,7 @@
   "login": {
     "forgotPassword": "Hai dimenticato la password?",
     "login": "Accedi",
-    "password": "Password",
-    "username": "Nome utente"
+    "password": "Password"
   },
   "messages": {
     "achievements": "Traguardi raggiunti",
@@ -84,9 +76,6 @@
     "updateAvailable": "È disponibile un nuovo aggiornamento!",
     "whereDonate": "Dove puoi donare",
     "youPerformed": "Hai effettuato"
-  },
-  "news": {
-    "title": "Notizie"
   },
   "notifications": {
     "addedDonation": "Donazione aggiunta"

@@ -34,7 +34,11 @@ function UserScreen() {
           };
           if (achievement.value <= user.donations_count) acc[0].unshift(achievement);
           else if (!item.hidden) acc[1].push(achievement);
-          else if (item.hidden && arr[index - 1][1].interval[user.gender] <= user.donations_count)
+          else if (
+            item.hidden &&
+            index > 0 &&
+            arr[index - 1][1].interval[user.gender] <= user.donations_count
+          )
             acc[1].push(achievement);
           return acc;
         },

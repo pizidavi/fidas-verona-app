@@ -24,7 +24,7 @@ function DonationsCenterCard({ donationsCenter, onBookmarkPress }: DonationsCent
   // Memos
   const favoriteDonationsCenter = useMemo(
     () => favoriteDonationsCenters.includes(donationsCenter.id),
-    [favoriteDonationsCenters],
+    [favoriteDonationsCenters, donationsCenter.id],
   );
 
   // Callbacks

@@ -1,13 +1,11 @@
-import { useMutation } from '@tanstack/react-query';
 import { useCallback, useRef } from 'react';
 import { Linking, View } from 'react-native';
 import { postLogin } from '../../api/AuthManager';
-import { getCompany } from '../../api/SyncManager';
 import { DEV_PASSWORD, DEV_USERNAME, FORGOT_PASSWORD_URL } from '../../config/constants';
+import useAsyncState from '../../hooks/useAsyncState';
 import { showAlert } from '../../utils/alert';
 import { generateHash, handleStandardError } from '../../utils/api';
 import { appLog } from '../../utils/logger';
-import { validateRequired } from '../../utils/validators';
 import BaseButton from '../commons/BaseButton';
 import BaseInput from '../commons/BaseInput';
 import LocaleText from '../commons/LocaleText';
@@ -21,7 +19,7 @@ function LoginForm() {
   const passwordRef = useRef<string>(__DEV__ && DEV_PASSWORD ? DEV_PASSWORD : '');
 
   // Api
-  const loginMutation = useMutation({ mutationFn: postLogin });
+  const loginMutation = useAsyncState(postLogin);
 
   // Callbacks
   const handleLoginPress = useCallback(async () => {
@@ -32,10 +30,7 @@ function LoginForm() {
     const passwordSHA256 = await generateHash(passwordRef.current);
 
     loginMutation
-      .mutateAsync({ username, passwordSHA256 })
-      .then(() => {
-        getCompany();
-      })
+      .run({ username, passwordSHA256 })
       .then(() => appLog.info('Login success'))
       .catch(e => {
         appLog.error('Error during login', e);
@@ -48,7 +43,7 @@ function LoginForm() {
           showAlert('general:error', 'errors:serverUnavailable');
         else showAlert('general:error', 'errors:internalApplicationError');
       });
-  }, []);
+  }, [loginMutation.run]);
 
   const handleForgotPasswordPress = useCallback(() => {
     Linking.openURL(FORGOT_PASSWORD_URL);
@@ -65,7 +60,6 @@ function LoginForm() {
         autoComplete='username'
         autoCapitalize='none'
         autoCorrect={false}
-        validator={validateRequired}
       />
       <BaseInput
         title='login:password'
@@ -75,7 +69,6 @@ function LoginForm() {
         autoCapitalize='none'
         autoCorrect={false}
         secureTextEntry
-        validator={validateRequired}
       />
       <BaseButton text='login:login' onPress={handleLoginPress} loading={loginMutation.isPending} />
       <LocaleText

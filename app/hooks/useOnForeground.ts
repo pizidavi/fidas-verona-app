@@ -21,7 +21,7 @@ function useOnForegroundEffect(effect: () => void, deps?: DependencyList) {
     });
 
     return () => subscription.remove();
-  }, deps);
+  }, [effect, ...(deps ?? [])]);
 }
 
 export default useOnForegroundEffect;

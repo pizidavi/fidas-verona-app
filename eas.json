@@ -5,11 +5,15 @@
   },
   "build": {
     "development": {
+      "autoIncrement": false,
       "channel": "development",
       "environment": "development",
       "env": {
-        "NODE_ENV": "development",
+        "NODE_ENV": "production",
         "EXPO_PUBLIC_APP_ENV": "development"
+      },
+      "android": {
+        "buildType": "apk"
       }
     },
     "preview": {
